@@ -1,3 +1,5 @@
+> **Team HoeZitHet** · This is our team repository, built on the starter repository [govtechnl/onegov3-open-algoritme](https://github.com/govtechnl/onegov3-open-algoritme). Our work is in [submissions/hoezithet/](submissions/hoezithet/). Start with the [verkenningspagina](https://edx-rosa.github.io/HoeZitHet/submissions/hoezithet/verkenning/) and the [brainstormkit](submissions/hoezithet/verkenning/brainstormkit.md).
+
 # OneGov #3 | Open Algoritme
 
 > *From algorithm registration to an explanation residents understand.*
