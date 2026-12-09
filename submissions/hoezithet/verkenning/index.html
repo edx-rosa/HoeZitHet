@@ -86,10 +86,14 @@
   .block h4 { margin: 0 0 4px; font-size: 15px; }
   .block .what { color: var(--muted); }
   .block.starter { border-top-color: var(--ok); }
-  .gaps { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  @media (max-width: 900px) { .gaps { grid-template-columns: 1fr 1fr; } }
-  .gap { border: 2px dashed var(--warn); background: var(--warn-soft); border-radius: 8px; padding: 12px 14px; font-size: 14px; }
-  .gap b { color: var(--warn); }
+  .gaps { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .gaps { grid-template-columns: 1fr; } }
+  .gap { border: 2px dashed var(--warn); background: var(--warn-soft); border-radius: 8px; padding: 14px 16px; font-size: 14px; }
+  .gap h4 { margin: 0; font-size: 16px; color: var(--warn); }
+  .gap .short { margin: 2px 0 8px; font-weight: 600; }
+  .gap p { margin: 0 0 8px; }
+  .gap .example { background: #fff; border-radius: 6px; padding: 8px 10px; margin: 0; }
+  .gap .example b { color: var(--warn); }
 
   /* Flow */
   .flow-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
@@ -271,10 +275,50 @@
   </div>
 
   <div class="gaps">
-    <div class="gap"><b>Koppeling</b><br>Van algemene registratie naar dít besluit over dít kind.</div>
-    <div class="gap"><b>Uitleg vóór het besluit</b><br>Nu hoort de inwoner pas iets als het al vastzit.</div>
-    <div class="gap"><b>Route voor de inwoner</b><br>De registratie noemt alleen routes voor organisaties (terugmelding).</div>
-    <div class="gap"><b>Terugkoppeling</b><br>De eigenaar weet niet wat er in zijn registratie ontbreekt.</div>
+    <div class="gap">
+      <h4>1 · Koppeling</h4>
+      <div class="short">Van algemene registratie naar dít besluit over dít kind.</div>
+      <p>Het Algoritmeregister vertelt hoe het algoritme <i>in het algemeen</i> werkt: welke gegevens het gebruikt, waarom het
+        bestaat, wie de eigenaar is. Maar een ouder wil weten wat er bij <i>zijn eigen kind</i> is gebeurd: welke gegevens van
+        dit gezin zijn gebruikt, welke regel gold, en voor welk besluit. Die brug tussen "de algemene beschrijving" en "jouw
+        aanvraag" bestaat nu niet. De registratie noemt zelfs niet voor welke besluiten de uitkomst gebruikt wordt.</p>
+      <p class="example"><b>Voorbeeld:</b> het register zegt dat het algoritme 31 gegevens gebruikt, zoals huwelijksdata en
+        uitspraken van de rechter. Voor Mees maakte er maar één verschil: hij staat ingeschreven als iemand die niet in Nederland
+        woont. Dat staat nergens in het register, en het register noemt ook de paspoortaanvraag niet.</p>
+    </div>
+    <div class="gap">
+      <h4>2 · Uitleg vóór het besluit</h4>
+      <div class="short">Nu hoort de inwoner pas iets als het al vastzit.</div>
+      <p>Een uitleg komt nu op zijn vroegst mee met het besluit, en vaak pas als iemand bezwaar maakt en erom vraagt. Dan is het
+        eigenlijk te laat: de aanvraag ligt al stil en de ouder moet binnen zes weken beslissen of bezwaar zin heeft. Als de
+        ouder eerder hoort wat het algoritme heeft gezien, kan die een fout gegeven nog laten verbeteren voordat er iets
+        besloten wordt. Dat scheelt iedereen een bezwaarprocedure.</p>
+      <p class="example"><b>Voorbeeld:</b> Mark vraagt een paspoort voor Mees aan, en de aanvraag loopt vast. Had de gemeente
+        bij de aanvraag al gezegd "volgens de BRP woont Mees in het buitenland, klopt dat?", dan had Mark meteen de inschrijving
+        kunnen laten aanpassen in plaats van weken later bezwaar te maken.</p>
+    </div>
+    <div class="gap">
+      <h4>3 · Route voor de inwoner</h4>
+      <div class="short">De registratie noemt alleen routes voor organisaties.</div>
+      <p>Twijfelt een <i>organisatie</i> aan de uitkomst, dan staat er precies beschreven wat die kan doen: een terugmelding bij
+        de Rijksdienst voor Identiteitsgegevens (RvIG). Maar voor de <i>inwoner</i> staat er niets. Waar ga je heen als een
+        gegeven niet klopt? Bij wie maak je bezwaar, en tegen wat precies: tegen de uitkomst van het algoritme of tegen het
+        besluit van de gemeente? De check in de startrepo meldt dit gat ook (vraag R08: "ontbreekt").</p>
+      <p class="example"><b>Voorbeeld:</b> de gemeente kan bij twijfel aan het gezag een melding doen bij RvIG. Mark kan dat
+        niet. Hij moet zelf uitzoeken dat hij voor een fout gegeven bij zijn woongemeente moet zijn, en voor bezwaar tegen het
+        besluit ook bij de gemeente, maar via een andere route.</p>
+    </div>
+    <div class="gap">
+      <h4>4 · Terugkoppeling</h4>
+      <div class="short">De eigenaar weet niet wat er in zijn registratie ontbreekt.</div>
+      <p>De eigenaar van het algoritme (hier RvIG) schrijft de registratie één keer, en hoort daarna niets meer. Niemand vertelt
+        RvIG: "met deze registratie kunnen we een besluit niet goed uitleggen, want dit en dit ontbreekt". Daardoor blijven gaten
+        bestaan. Een goede oplossing geeft de eigenaar een concreet signaal, liefst één keer per gat en niet honderd keer, en
+        werkt ook voor andere algoritmes.</p>
+      <p class="example"><b>Voorbeeld:</b> de registratie van het gezagsalgoritme is sinds oktober 2024 niet bijgewerkt. Er
+        staat een zin in die over een ander algoritme lijkt te gaan ("De informatievraag Leeftijd ..."), en de DPIA is alleen op
+        verzoek in te zien. Een signaal aan RvIG zou kunnen zijn: "voeg de mogelijke uitkomsten en de route voor inwoners toe".</p>
+    </div>
   </div>
 </section>
 
