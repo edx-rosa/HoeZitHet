@@ -20,6 +20,17 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--geel);outline-offset:0;box-shadow:0 0 0 6px #000}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+dialog.hbd{width:min(640px,calc(100vw - 32px));max-height:min(80vh,720px);padding:0;border:0;background:#fff;color:#000;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:auto}
+dialog.hbd::backdrop{background:rgba(0,0,0,.45)}
+.hbd-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:#DDEBF5;position:sticky;top:0}
+.hbd-h h2{margin:0;font-size:20px}
+.hbd-x{border:0;background:none;font-size:22px;line-height:1;padding:6px 8px;cursor:pointer;color:#000}
+.hbd-x:focus-visible,.hbd .btn:focus-visible{outline:3px solid #154273;outline-offset:2px}
+.hbd-b{padding:20px 24px 8px}
+.hbd-b p{margin:0 0 12px}
+.hbd-f{display:flex;justify-content:flex-end;padding:8px 24px 20px}
+</style>
 </head>
 <body>
 
@@ -657,6 +668,7 @@ button.wr{cursor:pointer}button.wr:hover{background:#F3F7FA}
 </main>
 </div></div>
 
+<dialog class="hbd" id="hbdlg" aria-labelledby="hbdT"><div class="hbd-h"><h2 id="hbdT">Antwoord uit het handboek</h2><button type="button" class="hbd-x" data-hbclose aria-label="Sluiten"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="hbd-b" id="hbdB" aria-live="polite"></div><div class="hbd-f"><button type="button" class="btn fill" data-hbclose>Sluiten</button></div></dialog>
 <script>
 {
 const CASES={
@@ -901,17 +913,33 @@ const QA=[
  {q:'Krijgen ongehuwde ouders automatisch samen gezag?',k:['ongehuwd','niet getrouwd','erkenning','2023','samen gezag','gezamenlijk'],a:['Bij een erkenning op of na 1 januari 2023 krijgen ouders die niet getrouwd zijn automatisch samen het gezag.','Bij een erkenning daarvoor heeft de moeder alleen het gezag, tenzij de ouders samen gezag hebben laten aantekenen in het gezagsregister.'],s:[['Wet','Burgerlijk Wetboek boek 1, artikel 252'],['Wet','Wet erkenning en gezag bij niet-gehuwde ouders, in werking sinds 1 januari 2023'],['Lemma','gezag_van_rechtswege → OG1']]}
 ];
 function matchQ(v){v=v.toLowerCase();let best=-1,sc=0;QA.forEach((x,i)=>{const s=x.k.filter(k=>v.includes(k)).length;if(s>sc){sc=s;best=i}});return best}
+function aiAnswer(){const a=S.ai;if(!a)return'';
+ if(a.loading) return '<p><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Het handboek zoekt een antwoord…</p>';
+ if(a.err) return '<p>Het handboek is nu niet bereikbaar. Probeer het later opnieuw, of kies een van de veelgestelde vragen.</p>';
+ const d=a.d,q=`<p class="big" style="font-size:19px"><b>${esc(S.qtext)}</b></p>`;
+ if(!d.gevonden||!d.antwoord.length) return q+'<p>Daar staat nog geen antwoord op in het handboek.</p><p>Stel uw vraag aan Juridische Zaken. Het antwoord komt daarna in het handboek, zodat collega\'s het later ook vinden.</p>';
+ return q+d.antwoord.map(p=>`<p>${esc(p)}</p>`).join('')+(d.bronnen.length?`<h3 style="font-size:15px;margin:8px 0 0">Bronnen</h3><ul class="srcl">${d.bronnen.map(b=>`<li><span class="badge">${esc(b.soort)}</span>${esc(b.titel)}</li>`).join('')}</ul>`:'')
+  +`<p class="note">Dit antwoord is gemaakt door een taalmodel (GreenPT, ${esc(d.model)}) op basis van het handboek. Controleer de bronnen. Prototype: geen juridisch advies.</p>`}
+function showAnswer(){const dl=$('hbdlg');$('hbdB').innerHTML=aiAnswer();if(!dl.open)dl.showModal()}
+function askHandboek(v){S.qtext=v;S.q=null;S.ai={loading:true};render();showAnswer();
+ fetch('/api/handboek',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vraag:v})})
+  .then(r=>r.ok?r.json():Promise.reject(r.status))
+  .then(d=>{if(S.qtext===v&&S.ai){S.ai={d};render();showAnswer()}})
+  .catch(()=>{if(S.qtext===v&&S.ai){S.ai={err:true};render();showAnswer()}})}
+(()=>{const dl=$('hbdlg');
+ dl.addEventListener('click',e=>{if(e.target===dl||e.target.closest('[data-hbclose]'))dl.close()});
+ dl.addEventListener('close',()=>{if(!S.ai)return;S.ai=null;render();const f=$('f-q');if(f)f.focus()})})();
 function vHandboek(){const hit=S.q!=null&&S.q>=0?QA[S.q]:null;
  return `<div><h1 class="lt">Handboek en regels</h1><p class="sub">Stel een vraag over wet- en regelgeving of over de rekenregel gezag_minderjarige. Elk antwoord noemt de bron.</p></div>
- <form class="grp" id="hfrm"><div class="card pad"><label class="f" for="f-q" style="padding:0;font-size:17px">Uw vraag<input id="f-q" type="text" value="${S.qtext?esc(S.qtext):''}" placeholder="Bijvoorbeeld: wanneer mag ik afwijken?"></label><div class="btns"><button class="btn fill" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Vraag het handboek</button></div></div></form>
+ <form class="grp" id="hfrm"><div class="card pad"><label class="f" for="f-q" style="padding:0;font-size:17px">Uw vraag<input id="f-q" type="text" value="${S.qtext?esc(S.qtext):''}" placeholder="Bijvoorbeeld: wanneer mag ik afwijken?"></label><div class="btns"><button class="btn fill" type="submit"${S.ai&&S.ai.loading?' disabled aria-busy="true"':''}><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Vraag het handboek</button></div></div></form>
  <div class="grp"><h2>Veelgestelde vragen</h2><div class="chips">${QA.map((x,i)=>`<button class="btn tint" data-act="ask" data-q="${i}" aria-pressed="${S.q===i}">${x.q}</button>`).join('')}</div></div>
- ${S.qtext!=null?(hit?`<section class="grp" aria-live="polite"><h2>Antwoord</h2><div class="card pad"><p class="big" style="font-size:19px">${hit.q}</p>${hit.a.map(p=>`<p>${p}</p>`).join('')}<h3 style="font-size:15px;margin:8px 0 0">Bronnen</h3><ul class="srcl">${hit.s.map(s=>`<li><span class="badge">${s[0]}</span>${s[1]}</li>`).join('')}</ul></div><p class="note">Prototype: de antwoorden zijn voorbeeldteksten en geen juridisch advies.</p></section>`:`<section class="grp" aria-live="polite"><h2>Antwoord</h2><div class="card pad"><p>Daar staat nog geen antwoord op in het handboek.</p><p>Stel uw vraag aan Juridische Zaken. Het antwoord komt daarna in het handboek, zodat collega's het later ook vinden.</p></div></section>`):''}`}
+ ${S.ai||S.q==null?'':S.qtext!=null?(hit?`<section class="grp" aria-live="polite"><h2>Antwoord</h2><div class="card pad"><p class="big" style="font-size:19px">${hit.q}</p>${hit.a.map(p=>`<p>${p}</p>`).join('')}<h3 style="font-size:15px;margin:8px 0 0">Bronnen</h3><ul class="srcl">${hit.s.map(s=>`<li><span class="badge">${s[0]}</span>${s[1]}</li>`).join('')}</ul></div><p class="note">Prototype: de antwoorden zijn voorbeeldteksten en geen juridisch advies.</p></section>`:`<section class="grp" aria-live="polite"><h2>Antwoord</h2><div class="card pad"><p>Daar staat nog geen antwoord op in het handboek.</p><p>Stel uw vraag aan Juridische Zaken. Het antwoord komt daarna in het handboek, zodat collega's het later ook vinden.</p></div></section>`):''}`}
 function bindAmbt(){
  const b=$('bfrm');if(b){const upd=()=>{$('afw').hidden=b.querySelector('input[name=keuze]:checked').value!=='af'};b.addEventListener('change',upd);upd();
   b.addEventListener('submit',e=>{e.preventDefault();const af=b.querySelector('input[name=keuze]:checked').value==='af',mo=$('f-mot'),er=$('e-mot');
    if(af){const ok=mo.value.trim().length>=30;er.hidden=ok;mo.setAttribute('aria-invalid',ok?'false':'true');if(!ok){mo.focus();$('announce').textContent='Geef een motivering van minstens 30 tekens.';return}}
    S.decided={af,uit:af?$('f-uit').value:CASES[S.cas].uitkomst,mot:af?mo.value.trim():'',vier:$('f-4o').checked};render();focusTitle()})}
- const h=$('hfrm');if(h)h.addEventListener('submit',e=>{e.preventDefault();const v=$('f-q').value.trim();if(!v){$('f-q').focus();return}S.qtext=v;S.q=matchQ(v);render()})}
+ const h=$('hfrm');if(h)h.addEventListener('submit',e=>{e.preventDefault();const v=$('f-q').value.trim();if(!v){$('f-q').focus();return}askHandboek(v)})}
 function insp(){const c=CASES[S.cas];
  if(S.role==='eigenaar') return `<h2>Bron van de check</h2><p class="sub">tooling/openalgoritme/check.py op de registratie van 24 november 2026.</p><div class="trace">R01-R05  ok\nR06      ontbreekt (bevestigd)\nR07      ok\nR08      ontbreekt\nR09      aandacht\nR10      aandacht\nR11      ok</div>`;
  return `<h2>Waar elke zin vandaan komt</h2><p class="sub">Elke zin in de uitleg komt uit een gegeven, een regel in Lemma of de wet.</p>
@@ -949,7 +977,7 @@ function focusTitle(){const h=$('view').querySelector('h1');if(h){h.setAttribute
 function go(step){
  if(step==='uitleg'&&S.step==='bericht'&&!S.loaded){S.step='laden';render();$('scroll').scrollTop=0;focusTitle();setTimeout(()=>{S.loaded=true;S.step='uitleg';render();focusTitle()},900);return}
  S.step=step;render();$('scroll').scrollTop=0;window.scrollTo(0,0);focusTitle()}
-function reset(){Object.assign(S,{loaded:false,decided:null,q:null,qtext:null,step:S.role==='eigenaar'?'signaal':S.role==='ambt'?'dash':S.role==='start'?'start':'bericht',steps:false,fb:null,ans:null,picked:false});render()}
+function reset(){Object.assign(S,{loaded:false,decided:null,q:null,qtext:null,ai:null,step:S.role==='eigenaar'?'signaal':S.role==='ambt'?'dash':S.role==='start'?'start':'bericht',steps:false,fb:null,ans:null,picked:false});render()}
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
@@ -965,7 +993,7 @@ document.addEventListener('click',e=>{
  else if(a==='contact'){if(S.step!=='contact')S.ret=S.step==='laden'?'bericht':S.step;S.sent=false;S.afspraak=false;go('contact')}
  else if(a==='afspraak'){S.afspraak=true;render()}
  else if(a==='open'){S.cas=t.dataset.cas;S.decided=null;go('zaak')}
- else if(a==='ask'){S.q=+t.dataset.q;S.qtext=QA[S.q].q;render()}
+ else if(a==='ask'){S.ai=null;S.q=+t.dataset.q;S.qtext=QA[S.q].q;render()}
  else if(a==='undo'){S.decided=null;render()}
  else if(a==='viewas'){const ret=S.step,cas=S.cas||'mees';S.role='inwoner';S.cas=cas;reset();S.viewer=true;S.vret=ret;history.replaceState(null,'','#'+cas);render();window.scrollTo(0,0);focusTitle()}
  else if(a==='closeview'){const ret=S.vret||'dash',cas=S.cas;S.viewer=false;S.role='ambt';reset();S.cas=cas;S.step=ret;history.replaceState(null,'','#ambtenaar');render();window.scrollTo(0,0);focusTitle()}
