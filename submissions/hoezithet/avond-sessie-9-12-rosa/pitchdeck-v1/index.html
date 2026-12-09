@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>HoeZitHet: pitchdeck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --ink: #1c2430; --muted: #5b6676; --line: #dfe3ea; --paper: #fbfaf7; --card: #fff;
+    --accent: #1f5fa8; --accent-soft: #e8f0fa;
+    --warn: #b4531a; --warn-soft: #fbeee4;
+    --ok: #2f7a4f; --ok-soft: #e6f3eb;
+    --hl: #ffe8a3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #2a313c; }
+  body { font: 22px/1.45 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+
+  /* One slide = 1280 x 720 */
+  .slide {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    background: var(--paper); padding: 56px 72px 48px;
+    display: flex; flex-direction: column;
+  }
+  .slide h2 { font-size: 40px; line-height: 1.15; margin: 0 0 8px; font-weight: 650; letter-spacing: -.01em; }
+  .slide .lead { font-size: 22px; color: var(--muted); margin: 0 0 24px; max-width: 1000px; }
+  .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .pageno { position: absolute; right: 28px; bottom: 18px; font-size: 14px; color: var(--muted); }
+  .brand { position: absolute; left: 72px; bottom: 18px; font-size: 14px; color: var(--muted); }
+  .brand b { color: var(--ink); }
+  mark { background: linear-gradient(transparent 58%, var(--hl) 58%); color: inherit; padding: 0 2px; }
+  .tag { display: inline-block; font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 99px; vertical-align: middle; }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.info { background: var(--accent-soft); color: var(--accent); }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .notes { display: none; }
+
+  /* Slide 1 */
+  .s-title { background: var(--ink); color: #fff; justify-content: center; }
+  .s-title .kicker { color: #9fc0ea; }
+  .s-title h1 { font-size: 88px; margin: 0 0 20px; letter-spacing: -.02em; }
+  .s-title .q { font-size: 38px; line-height: 1.3; max-width: 980px; font-weight: 400; }
+  .s-title .q b { color: var(--hl); font-weight: 600; }
+  .s-title .meta { margin-top: 48px; font-size: 18px; opacity: .7; }
+  .s-title .brand, .s-title .pageno { color: #9aa4b2; }
+
+  /* Slide 2 */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; flex: 1; }
+  .compare .side { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 24px; display: flex; flex-direction: column; }
+  .compare .side h3 { margin: 0; font-size: 22px; }
+  .compare .side .sub { color: var(--muted); font-size: 18px; }
+  .compare svg { flex: 1; width: 100%; }
+  .but { margin-top: 20px; font-size: 26px; display: flex; gap: 26px; align-items: baseline; }
+  .but b { font-size: 30px; color: var(--warn); }
+  .but span { background: var(--warn-soft); border-radius: 8px; padding: 4px 14px; }
+
+  /* Slide 3 */
+  .bigstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 12px 0 30px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; }
+  .stat .n { font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+  .stat .l { font-size: 20px; color: var(--muted); margin-top: 10px; }
+  .stat.zero .n { color: var(--warn); }
+  .gapline { font-size: 26px; max-width: 1080px; }
+  .src { font-size: 14px; color: var(--muted); margin-top: auto; }
+
+  /* Slide 4 */
+  .basis { display: grid; grid-template-columns: 0.85fr 1.25fr; gap: 36px; flex: 1; }
+  .basis ul { margin: 0; padding: 0; list-style: none; }
+  .basis li { font-size: 22px; padding: 12px 0 12px 44px; position: relative; border-bottom: 1px solid var(--line); }
+  .basis li::before { content: "✓"; position: absolute; left: 6px; top: 11px; color: var(--ok); font-weight: 700; }
+  .shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 6px 24px rgba(28,36,48,.10); }
+  .shot img { display: block; width: 100%; }
+  .shotcap { font-size: 14px; color: var(--muted); margin: 6px 2px 14px; }
+  .disclose { margin-top: 18px; font-size: 18px; background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; }
+
+  /* Slide 5 */
+  .layers { display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+  .row { display: grid; gap: 14px; }
+  .row.top { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .lay { border-radius: 12px; padding: 16px 20px; background: var(--card); border: 1px solid var(--line); }
+  .lay h4 { margin: 0 0 4px; font-size: 22px; }
+  .lay p { margin: 0; font-size: 18px; color: var(--muted); }
+  .lay.citizen { border: 3px solid var(--accent); background: var(--accent-soft); }
+  .lay.citizen h4 { color: var(--accent); }
+  .lay.minor { opacity: .7; border-style: dashed; }
+  .lay.mid { background: #fff; border-left: 6px solid var(--ok); }
+  .lay.mid .three { display: flex; gap: 28px; font-size: 20px; margin-top: 4px; }
+  .lay.base { background: var(--ink); color: #fff; border: 0; }
+  .lay.base p { color: #c6cfdb; }
+  .arrowup { text-align: center; color: var(--muted); font-size: 18px; line-height: 1; }
+
+  /* Slide 6 & 7: citizen screens */
+  .citizen-wrap { display: grid; grid-template-columns: 1fr 340px; gap: 32px; flex: 1; min-height: 0; margin-top: 14px; }
+  .screen { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 30px rgba(28,36,48,.12); overflow: hidden; display: flex; flex-direction: column; }
+  .screen .bar { background: #eef1f5; padding: 8px 16px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
+  .screen .body { padding: 20px 28px 16px; font-size: 20px; line-height: 1.45; }
+  .screen h3 { font-size: 25px; margin: 0 0 12px; line-height: 1.25; }
+  .screen .blk { margin: 0 0 10px; }
+  .screen .blk .lbl { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  .screen .blk p { margin: 2px 0 0; }
+  .screen .act { background: var(--ok-soft); border-radius: 8px; padding: 8px 12px; }
+  .screen .act.neutral { background: var(--accent-soft); }
+  .screen .more { border-top: 1px solid var(--line); margin-top: auto; padding: 10px 26px; font-size: 16px; color: var(--accent); display: flex; gap: 22px; }
+  .side-notes { display: flex; flex-direction: column; gap: 14px; }
+  .pill { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 17px; line-height: 1.4; }
+  .pill h5 { margin: 0 0 4px; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .pill.cf { border-left: 5px solid var(--ok); }
+  .pill.in { border-left: 5px solid var(--accent); }
+  .pill.wa { border-left: 5px solid var(--warn); }
+  .concept { position: absolute; top: 22px; right: 28px; }
+
+  /* Slide 8: trace */
+  .trace-sentence { margin-top: 14px; font-size: 30px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 24px; margin-bottom: 18px; }
+  .trace { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .trace .t { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 10px; padding: 14px 16px; font-size: 18px; }
+  .trace .t h4 { margin: 0 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .trace .t code { font-size: 16px; background: #f1f3f6; padding: 1px 5px; border-radius: 4px; }
+  .llm { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+  .llm div { border-radius: 10px; padding: 14px 18px; font-size: 19px; }
+  .llm .wil { background: var(--accent-soft); }
+  .llm .mag { background: var(--ok-soft); }
+
+  /* Slide 9: stack */
+  .stackwrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; align-items: center; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .st { border-radius: 12px; padding: 14px 20px; border: 1px solid var(--line); background: #fff; font-size: 19px; }
+  .st b { font-size: 21px; }
+  .st .who { float: right; font-size: 14px; color: var(--muted); }
+  .st.req { background: var(--ink); color: #fff; border: 0; }
+  .st.req .who { color: #c6cfdb; }
+  .st.new { border: 2px dashed var(--warn); background: var(--warn-soft); }
+  .st.have { border-left: 6px solid var(--ok); }
+  .down { text-align: center; color: var(--muted); font-size: 20px; line-height: .8; }
+  .gen ul { margin: 0; padding-left: 26px; font-size: 22px; }
+  .gen li { margin-bottom: 12px; }
+
+  /* Slide 10 */
+  .status { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .status .col { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 24px; }
+  .status h3 { margin: 0 0 8px; font-size: 22px; }
+  .status ul { margin: 0; padding-left: 22px; font-size: 19px; }
+  .status li { margin-bottom: 6px; }
+  .status .ok h3 { color: var(--ok); }
+  .status .no h3 { color: var(--warn); }
+  .ask { margin-top: 22px; background: var(--ink); color: #fff; border-radius: 14px; padding: 18px 26px; font-size: 26px; }
+  .ask small { display: block; font-size: 16px; color: #c6cfdb; margin-top: 6px; }
+
+  /* Presenting: one slide, scaled to the window */
+  body.present { overflow: hidden; height: 100vh; }
+  body.present .slide { display: none; position: absolute; left: 50%; top: 50%; transform-origin: center; }
+  body.present .slide.on { display: flex; }
+  body.present.show-notes .notes { display: block; position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto;
+    background: #111; color: #eee; font-size: 18px; padding: 14px 22px; z-index: 10; }
+  body:not(.present) .help { display: none; }
+  .help { position: fixed; right: 12px; top: 10px; color: #9aa4b2; font-size: 12px; z-index: 11; }
+
+  /* Overview (not presenting): all slides below each other */
+  body:not(.present) .slide { margin: 24px auto; box-shadow: 0 4px 30px rgba(0,0,0,.4); }
+
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { background: none; }
+    body .slide { margin: 0 !important; box-shadow: none !important; page-break-after: always; break-after: page;
+      display: flex !important; position: relative !important; transform: none !important; left: 0 !important; top: 0 !important; }
+    .notes, .help { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="help">→ / ← bladeren · N sprekertekst · P presenteren aan/uit</div>
+
+<!-- 1 -->
+<section class="slide s-title">
+  <div class="kicker">OneGov #3 · Challenge Open Algoritme</div>
+  <h1>HoeZitHet</h1>
+  <div class="q">De overheid zegt nee op basis van een algoritme.<br><b>Waarom? En wat kan ik nu doen?</b></div>
+  <div class="meta">Team HoeZitHet · 10 december 2026</div>
+  <div class="pageno">1</div>
+  <aside class="notes">[5 s] Wij zijn HoeZitHet. Als de overheid nee zegt op basis van een algoritme: hoe weet je dan waarom, en wat je kunt doen?</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Algoritmes zijn handig</div>
+  <h2>Van weken papierwerk naar één vraag aan de BRP</h2>
+  <div class="compare">
+    <div class="side">
+      <h3>Vroeger</h3><div class="sub">De ouder levert alles aan, een ambtenaar checkt het met de hand</div>
+      <svg viewBox="0 0 520 230" aria-label="Een ouder met een stapel formulieren, heen en weer met een ambtenaar">
+        <!-- parent -->
+        <circle cx="70" cy="70" r="22" fill="#c9d3e0"/><rect x="42" y="98" width="56" height="78" rx="22" fill="#c9d3e0"/>
+        <!-- forms stack -->
+        <g fill="#fff" stroke="#8a95a5" stroke-width="2">
+          <rect x="190" y="100" width="90" height="72" rx="4" transform="rotate(-8 235 136)"/>
+          <rect x="196" y="92" width="90" height="72" rx="4" transform="rotate(4 241 128)"/>
+          <rect x="200" y="84" width="90" height="72" rx="4"/>
+        </g>
+        <g stroke="#b8c0cc" stroke-width="3"><line x1="214" y1="104" x2="276" y2="104"/><line x1="214" y1="118" x2="270" y2="118"/><line x1="214" y1="132" x2="262" y2="132"/></g>
+        <!-- official -->
+        <circle cx="450" cy="70" r="22" fill="#c9d3e0"/><rect x="422" y="98" width="56" height="78" rx="22" fill="#c9d3e0"/>
+        <!-- back and forth -->
+        <g fill="none" stroke="#b4531a" stroke-width="3" stroke-dasharray="6 6">
+          <path d="M110 70 C 200 40, 320 40, 410 70" marker-end="url(#ah)"/>
+          <path d="M410 180 C 320 205, 200 205, 110 180" marker-end="url(#ah)"/>
+        </g>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#b4531a"/></marker></defs>
+        <text x="260" y="30" text-anchor="middle" font-size="16" fill="#5b6676">akte, uittreksels, kopieën</text>
+        <text x="260" y="228" text-anchor="middle" font-size="16" fill="#5b6676">"er ontbreekt nog iets"</text>
+        <!-- clock -->
+        <circle cx="330" cy="168" r="0"/>
+        <text x="340" y="128" text-anchor="start" font-size="22" font-weight="700" fill="#b4531a">weken</text>
+      </svg>
+    </div>
+    <div class="side">
+      <h3>Nu</h3><div class="sub">Het algoritme leest de gegevens die de overheid al heeft</div>
+      <svg viewBox="0 0 520 230" aria-label="BRP, dan het algoritme, dan direct een uitslag">
+        <!-- BRP cylinder -->
+        <g fill="#e8f0fa" stroke="#1f5fa8" stroke-width="2.5">
+          <path d="M30 70 v90 a55 16 0 0 0 110 0 v-90"/><ellipse cx="85" cy="70" rx="55" ry="16"/>
+        </g>
+        <text x="85" y="128" text-anchor="middle" font-size="24" font-weight="700" fill="#1f5fa8">BRP</text>
+        <!-- arrow -->
+        <g stroke="#1c2430" stroke-width="3"><line x1="150" y1="115" x2="200" y2="115"/></g><path d="M200 107 L214 115 L200 123z" fill="#1c2430"/>
+        <!-- algorithm -->
+        <rect x="220" y="75" width="120" height="80" rx="12" fill="#1c2430"/>
+        <text x="280" y="112" text-anchor="middle" font-size="18" fill="#fff">algoritme</text>
+        <text x="280" y="136" text-anchor="middle" font-size="15" fill="#c6cfdb">gezag</text>
+        <g stroke="#1c2430" stroke-width="3"><line x1="345" y1="115" x2="390" y2="115"/></g><path d="M390 107 L404 115 L390 123z" fill="#1c2430"/>
+        <!-- result -->
+        <rect x="410" y="78" width="96" height="74" rx="12" fill="#e6f3eb" stroke="#2f7a4f" stroke-width="2.5"/>
+        <path d="M436 116 l14 14 l26 -30" fill="none" stroke="#2f7a4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="458" y="178" text-anchor="middle" font-size="16" fill="#5b6676">uitslag</text>
+        <text x="280" y="210" text-anchor="middle" font-size="22" font-weight="700" fill="#2f7a4f">seconden</text>
+      </svg>
+    </div>
+  </div>
+  <div class="but"><b>Maar:</b><span>Waarom deze uitslag?</span><span>Klopt het?</span><span>Wat kan ik nu doen?</span></div>
+  <div class="brand"><b>HoeZitHet</b></div><div class="pageno">2</div>
+  <aside class="notes">[25 s] Algoritmes zijn handig. Vroeger leverde je als ouder een stapel papieren aan en checkte een ambtenaar alles met de hand. Nu stelt het systeem één vraag aan de BRP, en binnen seconden is er een uitslag. Maar valt die tegen, dan wil je weten: waarom, klopt het, en wat kan ik doen?</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Het gat</div>
+  <h2>Het register beschrijft het algoritme.<br>Niet hoe het over jou besliste.</h2>
+  <div class="bigstats">
+    <div class="stat"><div class="n">1.669</div><div class="l">algoritmes in het Algoritmeregister</div></div>
+    <div class="stat"><div class="n">80</div><div class="l">daarvan linken naar de broncode</div></div>
+    <div class="stat zero"><div class="n">0</div><div class="l">daarvan is een gemeentelijk algoritme voor een besluit over een inwoner</div></div>
+  </div>
+  <div class="gapline">De regels zelf zijn niet te lezen, te testen of te hergebruiken. En er is <mark>geen lijn van het algoritme naar het besluit</mark> dat de burger in de bus krijgt.</div>
+  <div class="src">Bron: scan van het Algoritmeregister, stand 20 november 2026 (CHALLENGE.md, Open Algoritme).</div>
+  <div class="brand"><b>HoeZitHet</b></div><div class="pageno">3</div>
+  <aside class="notes">[15 s] Het Algoritmeregister telt bijna zeventienhonderd algoritmes. Tachtig linken naar de code, en daar zit geen gemeentelijk algoritme bij dat over een inwoner beslist. Wat ontbreekt, is de lijn van het algoritme naar jouw besluit.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">De basis</div>
+  <h2>Eén keer vastleggen, door iedereen te controleren</h2>
+  <div class="basis">
+    <div>
+      <ul>
+        <li>De regels in een <b>open, leesbare taal</b>, niet verstopt in code</li>
+        <li>Elke versie heeft een <b>vaste identiteit</b>: elk besluit verwijst naar de versie die toen gold</li>
+        <li><b>Door te rekenen</b> en te testen, door iedereen</li>
+        <li>Andere instellingen <b>bouwen erop voort</b></li>
+      </ul>
+      <div class="disclose">Wij gebruiken Lemma als voorbeeld van zo'n standaard, niet als enige antwoord. De taal en de engine zijn open source (Apache 2.0) en draaien ook lokaal, zonder één leverancier. Ben uit ons team is medeoprichter van LemmaBase.</div>
+    </div>
+    <div>
+      <div class="shot"><img src="img/register-regels.png" alt="Rij 'Uitvoerbare regels' in het concept: link naar de spec op LemmaBase met de versie in gebruik"></div>
+      <div class="shotcap">Concept Algoritmeregister 2.0: de registratie linkt naar de uitvoerbare regels, met versie.</div>
+      <div class="shot"><img src="img/register-besluiten.png" alt="Drie fictieve besluiten, elk met een link naar hoe het gezag is bepaald"></div>
+      <div class="shotcap">Elk besluit linkt naar de route van die ene casus. Mock-up, fictieve gezinnen uit de testgevallen van RvIG.</div>
+    </div>
+  </div>
+  <div class="brand"><b>HoeZitHet</b></div><div class="pageno">4</div>
+  <aside class="notes">[20 s] Onze basis: leg het algoritme één keer vast in een open taal, met een versie. Iedereen kan het lezen en doorrekenen, en elk besluit verwijst naar de versie die toen gold. Wij gebruiken Lemma als voorbeeld: open source en lokaal te draaien. Eerlijk is eerlijk: Ben uit ons team is medeoprichter van LemmaBase.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Vertaallagen</div>
+  <h2>Eén basis, een uitleg per lezer</h2>
+  <div class="layers">
+    <div class="row top">
+      <div class="lay citizen"><h4>Burger</h4><p><b>Wil weten:</b> een paar zinnen, om snel verder te kunnen.<br><b>Mag weten:</b> doorklikken naar je rechten, bezwaar en de regels.</p></div>
+      <div class="lay minor"><h4>Ambtenaar</h4><p>Het beslisspoor bij de casus</p></div>
+      <div class="lay minor"><h4>Klantenservice</h4><p>Uitleg aan de telefoon</p></div>
+      <div class="lay minor"><h4>Controle</h4><p>Toezicht en register</p></div>
+    </div>
+    <div class="arrowup">▲</div>
+    <div class="lay mid"><h4>Per besluit geeft de basis</h4>
+      <div class="three"><span>① de <b>uitkomst</b></span><span>② het <b>beslisspoor</b>: regels, gegevens, bron</span><span>③ <b>wat anders had gemoeten</b> voor een andere uitkomst</span></div></div>
+    <div class="arrowup">▲</div>
+    <div class="lay base"><h4>De vastgelegde regels</h4><p>Openbaar, met versie, deelbaar tussen instellingen</p></div>
+  </div>
+  <div class="brand"><b>HoeZitHet</b></div><div class="pageno">5</div>
+  <aside class="notes">[15 s] Per besluit geeft de basis de uitkomst, het spoor van regels en gegevens, en wat er anders had moeten zijn. Dat laatste zijn precies de opties van de burger. Daarboven een uitleg per lezer. Vandaag: de burger.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Burger · een "nee" waar je iets aan kunt doen</div>
+  <h2>Aart: twee dagen te vroeg erkend</h2>
+  <span class="concept tag warn">Concepttekst · fictief gezin uit de testgevallen van RvIG</span>
+  <div class="citizen-wrap">
+    <div class="screen">
+      <div class="bar"><span>Gemeente Voorbeeldstad · aanvraag paspoort voor Bert</span><span>direct na het formulier</span></div>
+      <div class="body">
+        <h3>Voor het paspoort van Bert is de toestemming van Gerda nodig</h3>
+        <div class="blk"><div class="lbl">Waarom</div><p>Volgens onze gegevens heeft alleen Gerda het gezag over Bert. U heeft Bert erkend op <mark>30 december 2022</mark>. Wie een kind erkende vóór 1 januari 2023, kreeg daarmee niet vanzelf het gezag. Sinds 2023 is dat wel zo.</p></div>
+        <div class="blk"><div class="lbl">Wat kunt u doen</div>
+          <p class="act"><b>Nu:</b> vraag Gerda om toestemming te geven voor het paspoort.<br><b>Voor later:</b> u en Gerda kunnen samen gezamenlijk gezag laten vastleggen bij de rechtbank. Dan heeft u allebei het gezag.</p></div>
+        <div class="blk"><p style="font-size:16px;color:var(--muted)">Klopt de datum van de erkenning niet? Laat het verbeteren bij uw gemeente.</p></div>
+      </div>
+      <div class="more"><span>Hoe is dit bepaald? →</span><span>Uw gegevens →</span><span>Bezwaar en rechten →</span></div>
+    </div>
+    <div class="side-notes">
+      <div class="pill in"><h5>Eerst de invoer</h5>Welk gegeven telde: de datum van erkenning. Zo kan Aart nagaan of die klopt.</div>
+      <div class="pill cf"><h5>Berekend, niet verzonnen</h5>Erkenning op of na 1-1-2023 had wel gezag gegeven. De basis rekent dat uit; de tekst kiest en verwoordt.</div>
+      <div class="pill"><h5>Doorklikken</h5>De "mag weten"-laag: de regels, de versie, bezwaar binnen zes weken.</div>
+    </div>
+  </div>
+  <div class="brand"><b>HoeZitHet</b></div><div class="pageno">6</div>
+  <aside class="notes">[30 s] Aart vraagt een paspoort aan voor zijn zoon Bert en hoort dat Gerda toestemming moet geven. Hij heeft Bert toch erkend? Ja, maar twee dagen voordat de wet veranderde. De tekst noemt het gegeven waar het om draait, zodat hij kan checken of het klopt, en zegt wat hij nu kan doen. Die optie is berekend, niet verzonnen. [Optie: hier de live demo.]</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Burger · een onduidelijke situatie</div>
+  <h2>Gerda: Bert is geboren in Duitsland</h2>
+  <span class="concept tag warn">Concepttekst · nog juridisch na te kijken</span>
+  <div class="citizen-wrap">
+    <div class="screen">
+      <div class="bar"><span>Gemeente Voorbeeldstad · aanvraag paspoort voor Bert</span><span>direct na het formulier</span></div>
+      <div class="body">
+        <h3>We kunnen nog niet vaststellen wie toestemming moet geven. Dat ligt niet aan u.</h3>
+        <div class="blk"><div class="lbl">Waarom</div><p>Bert is geboren in Duitsland en woonde daar tot januari 2023. Volgens de Nederlandse gegevens heeft alleen u het gezag. Maar Aart kan in Duitsland ook gezag hebben gekregen. Dat staat niet in de Nederlandse registratie.</p></div>
+        <div class="blk"><div class="lbl">Wat kunt u doen</div>
+          <p class="act neutral">Neem contact op met de gemeente. Heeft u papieren uit Duitsland waarin staat wie het gezag over Bert heeft? Neem die mee.</p></div>
+        <div class="blk"><p style="font-size:16px;color:var(--muted)">Dit betekent niet dat niemand het gezag heeft. Het betekent dat onze gegevens het niet laten zien.</p></div>
+      </div>
+      <div class="more"><span>Hoe is dit bepaald? →</span><span>Uw gegevens →</span><span>Bezwaar en rechten →</span></div>
+    </div>
+    <div class="side-notes">
+      <div class="pill wa"><h5>Hier zit de waarde</h5>Een algoritme dat zegt "ik weet het niet" is eerlijk. De uitleg moet dan zeggen waaróm, en wat er wél kan.</div>
+      <div class="pill in"><h5>Eerst de invoer</h5>Wat telde: geboren en gewoond in het buitenland. Niet iets wat Gerda fout deed.</div>
+      <div class="pill"><h5>Open punt</h5>Het standaardadvies "vraag een uittreksel uit het gezagsregister" helpt hier waarschijnlijk niet. Juridisch nakijken.</div>
+    </div>
+  </div>
+  <div class="brand"><b>HoeZitHet</b></div><div class="pageno">7</div>
+  <aside class="notes">[30 s] Gerda, in een ander gezin: Bert is in Duitsland geboren. Het algoritme zegt: niet te bepalen. Dat is eerlijk, want de vader kan in Duitsland gezag hebben gekregen, en dat staat niet in onze registratie. Onze tekst zegt: het ligt niet aan u, dit is waarom, en dit kunt u doen. Juist hier is uitleg het hardst nodig.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Controleerbaar</div>
+  <h2>Elke zin is terug te voeren</h2>
+  <div class="trace-sentence">"U heeft Bert erkend op <mark>30 december 2022</mark>. Wie een kind erkende vóór 1 januari 2023, kreeg daarmee niet vanzelf het gezag."</div>
+  <div class="trace">
+    <div class="t"><h4>Gegeven</h4>Datum erkenning: 30-12-2022<br><span style="color:var(--muted)">bron: BRP</span></div>
+    <div class="t"><h4>Regel</h4>Erkenning vóór of na 1-1-2023, in de spec <code>gezag</code></div>
+    <div class="t"><h4>Versie</h4><code>7d1fc510…</code><br><span style="color:var(--muted)">de versie die bij dit besluit gold</span></div>
+    <div class="t"><h4>Sjabloon</h4>Vaste B1-tekst per regel, met invulplekken</div>
+  </div>
+  <div class="llm">
+    <div class="wil"><b>Wil weten:</b> een taalmodel mag kiezen en verwoorden, uit wat de basis heeft berekend. Het verzint geen opties.</div>
+    <div class="mag"><b>Mag weten:</b> sjablonen plus het beslisspoor, zonder taalmodel. Dit is de tekst met juridisch gewicht.</div>
+  </div>
+  <div class="brand"><b>HoeZitHet</b></div><div class="pageno">8</div>
+  <aside class="notes">[20 s] Elke zin is terug te voeren op een gegeven, een regel, een versie en een sjabloon. Een taalmodel mag de korte uitleg menselijk maken, maar kiest alleen uit wat berekend is. De tekst met juridisch gewicht blijft een sjabloon.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">Herbruikbaar</div>
+  <h2>Werkt ook voor andere algoritmes, en voor stapels ervan</h2>
+  <div class="stackwrap">
+    <div class="stack">
+      <div class="st req"><span class="who">burger</span><b>Aanvraag paspoort voor een kind</b></div>
+      <div class="down">▼</div>
+      <div class="st new"><span class="who">gemeente</span><b>reisdocument-minderjarige</b><br>Wie moet toestemming geven? (Paspoortwet art. 34)</div>
+      <div class="down">▼ gebruikt</div>
+      <div class="st have"><span class="who">RvIG</span><b>gezag</b><br>Wie heeft het gezag?</div>
+      <div class="down">▼ leest</div>
+      <div class="st"><span class="who">bron</span><b>BRP</b></div>
+    </div>
+    <div class="gen">
+      <ul>
+        <li>Een andere instelling <b>bouwt voort</b> op de regels van RvIG, in plaats van ze na te bouwen.</li>
+        <li>Het <b>algoritme</b> bepaalt het gezag; de <b>gemeente</b> neemt het besluit. Dat onderscheid blijft zichtbaar.</li>
+        <li>Dezelfde lagen werken voor elk algoritme met <b>openbare regels</b>.</li>
+      </ul>
+      <p><span class="tag warn">Schets</span> <span style="font-size:18px;color:var(--muted)">De spec <code>gezag</code> staat er; <code>reisdocument-minderjarige</code> is nog een ontwerp.</span></p>
+    </div>
+  </div>
+  <div class="brand"><b>HoeZitHet</b></div><div class="pageno">9</div>
+  <aside class="notes">[15 s] Dit werkt ook voor andere algoritmes. Een paspoortaanvraag stapelt er al twee: de gemeente bepaalt wie toestemming geeft, met het gezagsalgoritme van RvIG eronder. Zo bouw je voort in plaats van na. Die tweede spec is nog een schets.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">Wat er staat</div>
+  <h2>Open source, en eerlijk over wat nog niet af is</h2>
+  <div class="status">
+    <div class="col ok"><h3>Werkt</h3><ul>
+      <li>Het gezagsalgoritme als openbare spec, door te rekenen via een open API</li>
+      <li>Concept Algoritmeregister 2.0: regels met versie, probeer het zelf, link per besluit</li>
+      <li>Casus-speeltuin: verander één feit, zie route en uitkomst veranderen</li>
+      <li>Steekproef: 8 uitkomsten gelijk aan de testgevallen van RvIG</li>
+    </ul></div>
+    <div class="col no"><h3>Nog niet</h3><ul>
+      <li>Volledige vergelijking met de Java-code van RvIG</li>
+      <li>Burgerteksten zijn concepten; nog niet getest met burgers of een jurist</li>
+      <li>Tweede spec is een schets</li>
+      <li>Alles met fictieve gezinnen uit de testgevallen</li>
+    </ul></div>
+  </div>
+  <div class="ask">Welk algoritme leggen we als tweede vast?<small>Code en teksten: github.com/edx-rosa/HoeZitHet · open source licentie</small></div>
+  <div class="brand"><b>HoeZitHet</b></div><div class="pageno">10</div>
+  <aside class="notes">[10 s] Dit staat er, en dit is nog niet af. Alles is open source. Onze vraag aan u: welk algoritme leggen we als tweede vast?</aside>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    slides.forEach(el => el.style.transform = document.body.classList.contains('present') ? `translate(-50%,-50%) scale(${s})` : '');
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => el.classList.toggle('on', k === i));
+    location.hash = i + 1;
+  }
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('show-notes');
+    if (e.key === 'p' || e.key === 'P') { document.body.classList.toggle('present'); fit(); }
+  });
+  addEventListener('resize', fit);
+  if (!matchMedia('print').matches && !/[?&]overview/.test(location.search)) document.body.classList.add('present');
+  show((parseInt(location.hash.slice(1)) || 1) - 1); fit();
+</script>
+</body>
+</html>
