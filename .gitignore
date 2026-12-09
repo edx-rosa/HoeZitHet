@@ -53,3 +53,8 @@ htmlcov/
 
 # Simulation output
 results/
+
+# .NET
+bin/
+obj/
+*.user

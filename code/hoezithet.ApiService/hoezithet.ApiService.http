@@ -1,0 +1,8 @@
+@ApiService_HostAddress = http://localhost:5393
+
+POST {{ApiService_HostAddress}}/handboek
+Content-Type: application/json
+
+{ "vraag": "Wanneer mag ik afwijken van de rekenregel?" }
+
+###
