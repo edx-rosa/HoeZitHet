@@ -1,0 +1,330 @@
+spec gezag
+"""
+Wie gezag heeft over een minderjarig kind, zoals de brp-api-gezag van RvIG dat bepaalt.
+ouder1 en ouder2 zijn de juridische ouders van het kind. partner is degene met wie de enige ouder bij de geboorte van het kind getrouwd was of een geregistreerd partnerschap had. derde is iemand anders aan wie de rechter gezag heeft toegekend.
+"""
+meta source: "BRP-API/brp-api-gezag"
+
+uses leeftijd
+  -> with geboortedatum: geboortedatum
+
+uses ouder1: persoon
+
+uses ouder2: persoon
+
+uses partner: persoon
+
+data geboortedatum: date
+  -> help "Wanneer is het kind geboren?"
+
+data overleden: boolean
+  -> suggest false
+  -> help "Is het kind overleden?"
+
+data ingezetene: boolean
+  -> help "Staat het kind ingeschreven als inwoner van een Nederlandse gemeente?"
+
+data geboren_in_nederland: boolean
+  -> help "Is het kind in Nederland geboren?"
+
+data in_buitenland_gewoond: boolean
+  -> suggest false
+  -> help "Heeft het kind in het buitenland gewoond?"
+
+data geadopteerd: boolean
+  -> suggest false
+  -> help "Is het kind naar Nederlands recht geadopteerd?"
+
+data ouder1_vermelding: text
+  -> option "bekend"
+  -> option "onbekend"
+  -> option "geen"
+  -> help "Wie is ouder1: een bekende persoon (bekend), een juridische ouder van wie niet bekend is wie het is (onbekend), of is er geen ouder1 (geen)?"
+
+data ouder2_vermelding: text
+  -> option "bekend"
+  -> option "onbekend"
+  -> option "geen"
+  -> help "Wie is ouder2: een bekende persoon (bekend), een juridische ouder van wie niet bekend is wie het is (onbekend), of is er geen ouder2 (geen)?"
+
+data ouders_gehuwd: boolean
+  -> help "Zijn ouder1 en ouder2 nu met elkaar getrouwd? Een geregistreerd partnerschap telt als huwelijk."
+
+data ouders_gehuwd_sinds_geboorte: boolean
+  -> help "Zijn ouder1 en ouder2 sinds de geboorte van het kind ooit met elkaar getrouwd geweest? Een geregistreerd partnerschap telt als huwelijk."
+
+data erkend: boolean
+  -> suggest false
+  -> help "Heeft een ouder het kind erkend?"
+
+data datum_erkenning: date
+  -> help "Sinds wanneer is de erkennende ouder juridisch ouder van het kind?"
+
+data geboortemoeder: text
+  -> option "ouder1"
+  -> option "ouder2"
+  -> help "Welke ouder heeft het kind gebaard?"
+
+data partner_bij_geboorte: boolean
+  -> help "Was de enige ouder getrouwd toen het kind werd geboren? Een geregistreerd partnerschap telt als huwelijk."
+
+data indicatie_gezag: text
+  -> option "geen"
+  -> option "ouder1"
+  -> option "ouder2"
+  -> option "ouder1 en ouder2"
+  -> option "derde"
+  -> option "ouder1 en derde"
+  -> option "ouder2 en derde"
+  -> suggest "geen"
+  -> help "Aan wie heeft de rechter het gezag over het kind toegekend?"
+
+data hertrouwd_na_uitspraak: boolean
+  -> help "Zijn ouder1 en ouder2 na de uitspraak van de rechter opnieuw met elkaar getrouwd?"
+
+data geadopteerd_na_uitspraak: boolean
+  -> help "Hebben de ouders het kind na de uitspraak van de rechter geadopteerd?"
+
+rule gezag:
+  veto "Gezag is niet van toepassing: de bevraagde persoon is meerderjarig."
+  unless leeftijd.minderjarig
+    then gezag_over_minderjarige
+
+rule type_gezag:
+  "TijdelijkGeenGezag"
+  unless gezag is "ouder1" or gezag is "ouder2"
+    then "EenhoofdigOuderlijkGezag"
+  unless gezag is "ouder1 en ouder2"
+    then "GezamenlijkOuderlijkGezag"
+  unless gezag is "ouder1 en partner"
+    or gezag is "ouder2 en partner"
+    or gezag is "ouder1 en derde"
+    or gezag is "ouder2 en derde"
+    then "GezamenlijkGezag"
+  unless gezag is "partner" or gezag is "voogdij"
+    then "Voogdij"
+
+rule gezag_ouder1:
+  gezag is "ouder1" or gezag is "ouder1 en ouder2"
+  or gezag is "ouder1 en partner"
+  or gezag is "ouder1 en derde"
+
+rule gezag_ouder2:
+  gezag is "ouder2" or gezag is "ouder1 en ouder2"
+  or gezag is "ouder2 en partner"
+  or gezag is "ouder2 en derde"
+
+rule gezag_partner:
+  gezag is "partner" or gezag is "ouder1 en partner"
+  or gezag is "ouder2 en partner"
+
+rule gezag_derde:
+  gezag is "ouder1 en derde"
+  or gezag is "ouder2 en derde"
+
+rule toelichting:
+  veto "Alleen bij tijdelijk geen gezag"
+  unless type_gezag is "TijdelijkGeenGezag" then gezag
+
+rule gezag_over_minderjarige:
+  gezag_volgens_wet
+  unless uitspraak_geldt
+    then gezag_volgens_uitspraak
+  unless not ouders_zijn_gehuwd
+    and not geboren_in_nederland and not geadopteerd
+    then veto "Gezag kan niet worden bepaald omdat minderjarige in het buitenland is geboren."
+  unless not ouders_zijn_gehuwd and geboren_in_nederland
+    and in_buitenland_gewoond
+    then veto "Gezag kan niet worden bepaald omdat minderjarige buiten Nederland heeft verbleven."
+  unless overleden
+    then veto "Gezag is niet van toepassing: de bevraagde persoon is als minderjarige overleden."
+  unless not ingezetene
+    then veto "Gezag kan niet worden bepaald omdat minderjarige niet in Nederland woont."
+
+rule uitspraak_geldt:
+  not(indicatie_gezag is "geen")
+  and not gezinssituatie_gewijzigd
+
+rule gezinssituatie_gewijzigd:
+  indicatie_gezag is "ouder1 en ouder2"
+    and not twee_ouders
+  or geadopteerd_na_uitspraak
+  or (indicatie_gezag is "ouder1"
+    or indicatie_gezag is "ouder2")
+    and twee_ouders and hertrouwd_na_uitspraak
+
+rule gezag_volgens_uitspraak:
+  "voogdij"
+  unless indicatie_gezag is "ouder1"
+    then gezag_van_ouder1
+  unless indicatie_gezag is "ouder2"
+    then gezag_van_ouder2
+  unless indicatie_gezag is "ouder1 en ouder2"
+    then gezag_van_beide_ouders
+  unless indicatie_gezag is "ouder1 en derde"
+    then gezag_van_ouder1_en_derde
+  unless indicatie_gezag is "ouder2 en derde"
+    then gezag_van_ouder2_en_derde
+
+rule gezag_volgens_wet:
+  gezag_van_twee_ouders
+  unless ouder1_vermelding is "geen"
+    and ouder2_vermelding is "geen"
+    then "Tijdelijk geen gezag omdat beide ouders onbekend zijn."
+  unless een_ouder
+    then gezag_van_een_ouder
+  unless ouder1_vermelding is "onbekend"
+    or ouder2_vermelding is "onbekend"
+    then veto "Gezag kan niet worden bepaald omdat één of meer ouders van minderjarige onbekend zijn."
+
+rule gezag_van_twee_ouders:
+  gezag_van_geboortemoeder
+  unless gezamenlijk_gezag_van_rechtswege
+    then gezag_van_beide_ouders
+
+rule gezamenlijk_gezag_van_rechtswege:
+  ouders_gehuwd_sinds_geboorte or geadopteerd
+  or erkenning_geeft_gezag
+
+rule erkenning_geeft_gezag:
+  geboortedatum >= 2023-01-01
+  or erkend and datum_erkenning >= 2023-01-01
+
+rule gezag_van_geboortemoeder:
+  gezag_van_ouder2
+  unless geboortemoeder is "ouder1"
+    then gezag_van_ouder1
+
+rule gezag_van_beide_ouders:
+  "ouder1 en ouder2"
+  unless not ouder1.kan_gezag_hebben
+    then "ouder2"
+  unless not ouder2.kan_gezag_hebben
+    then "ouder1"
+  unless not ouder1.kan_gezag_hebben
+    and not ouder2.kan_gezag_hebben
+    then ouders_kunnen_geen_gezag_hebben
+
+rule gezag_van_ouder1:
+  "ouder1"
+  unless not ouder1.kan_gezag_hebben
+    then ouder1.geen_gezag_omdat
+  unless not(ouder1_vermelding is "bekend")
+    then "Tijdelijk geen gezag omdat de ouder aan wie de rechter het gezag heeft toegekend geen bekende juridische ouder van het kind is."
+
+rule gezag_van_ouder2:
+  "ouder2"
+  unless not ouder2.kan_gezag_hebben
+    then ouder2.geen_gezag_omdat
+  unless not(ouder2_vermelding is "bekend")
+    then "Tijdelijk geen gezag omdat de ouder aan wie de rechter het gezag heeft toegekend geen bekende juridische ouder van het kind is."
+
+rule gezag_van_ouder1_en_derde:
+  "ouder1 en derde"
+  unless not ouder1.kan_gezag_hebben then "voogdij"
+
+rule gezag_van_ouder2_en_derde:
+  "ouder2 en derde"
+  unless not ouder2.kan_gezag_hebben then "voogdij"
+
+rule gezag_van_een_ouder:
+  gezag_van_enige_ouder
+  unless partner_bij_geboorte
+    then gezag_van_enige_ouder_en_partner
+
+rule gezag_van_enige_ouder:
+  gezag_van_ouder2
+  unless enige_ouder_is_ouder1 then gezag_van_ouder1
+
+rule gezag_van_enige_ouder_en_partner:
+  "ouder2 en partner"
+  unless enige_ouder_is_ouder1
+    then "ouder1 en partner"
+  unless not partner.kan_gezag_hebben
+    then enige_ouder_alleen
+  unless not enige_ouder.kan_gezag_hebben
+    then "partner"
+  unless not enige_ouder.kan_gezag_hebben
+    and not partner.kan_gezag_hebben
+    then ouder_en_partner_kunnen_geen_gezag_hebben
+
+rule twee_ouders:
+  ouder1_vermelding is "bekend"
+  and ouder2_vermelding is "bekend"
+
+rule een_ouder:
+  ouder1_vermelding is "geen"
+    and not(ouder2_vermelding is "geen")
+  or ouder2_vermelding is "geen"
+    and not(ouder1_vermelding is "geen")
+
+rule enige_ouder_is_ouder1:
+  not(ouder1_vermelding is "geen")
+
+rule enige_ouder:
+  ouder2
+  unless enige_ouder_is_ouder1 then ouder1
+
+rule enige_ouder_alleen:
+  "ouder2"
+  unless enige_ouder_is_ouder1 then "ouder1"
+
+rule ouders_zijn_gehuwd:
+  twee_ouders and ouders_gehuwd
+
+rule ouders_kunnen_geen_gezag_hebben:
+  veto "Een ouder kan gezag hebben"
+  unless ouder1.belet is "overleden"
+    and ouder2.belet is "overleden"
+    then "Tijdelijk geen gezag omdat beide ouders overleden zijn."
+  unless ouder1.belet is "onder curatele"
+    and ouder2.belet is "onder curatele"
+    then "Tijdelijk geen gezag omdat beide ouders onder curatele staan."
+  unless ouder1.belet is "minderjarig"
+    and ouder2.belet is "minderjarig"
+    then "Tijdelijk geen gezag omdat beide ouders minderjarig zijn."
+  unless ouder1.belet is "overleden"
+      and ouder2.belet is "onder curatele"
+    or ouder1.belet is "onder curatele"
+      and ouder2.belet is "overleden"
+    then "Tijdelijk geen gezag omdat een ouder overleden is en de andere ouder onder curatele staat."
+  unless ouder1.belet is "overleden"
+      and ouder2.belet is "minderjarig"
+    or ouder1.belet is "minderjarig"
+      and ouder2.belet is "overleden"
+    then "Tijdelijk geen gezag omdat een ouder overleden is en de andere ouder minderjarig is."
+  unless ouder1.belet is "onder curatele"
+      and ouder2.belet is "minderjarig"
+    or ouder1.belet is "minderjarig"
+      and ouder2.belet is "onder curatele"
+    then "Tijdelijk geen gezag omdat een ouder onder curatele staat en de andere ouder minderjarig is."
+
+rule ouder_en_partner_kunnen_geen_gezag_hebben:
+  veto "De ouder of de partner kan gezag hebben"
+  unless enige_ouder.belet is "overleden"
+    and partner.belet is "overleden"
+    then "Tijdelijk geen gezag omdat beide ouders overleden zijn."
+  unless enige_ouder.belet is "onder curatele"
+    and partner.belet is "onder curatele"
+    then "Tijdelijk geen gezag omdat beide ouders onder curatele staan."
+  unless enige_ouder.belet is "minderjarig"
+    and partner.belet is "minderjarig"
+    then "Tijdelijk geen gezag omdat beide ouders minderjarig zijn."
+  unless enige_ouder.belet is "overleden"
+    and partner.belet is "onder curatele"
+    then "Tijdelijk geen gezag omdat de ouder is overleden en de niet-ouder onder curatele staat."
+  unless enige_ouder.belet is "overleden"
+    and partner.belet is "minderjarig"
+    then "Tijdelijk geen gezag omdat de ouder is overleden en de niet-ouder minderjarig is."
+  unless enige_ouder.belet is "onder curatele"
+    and partner.belet is "overleden"
+    then "Tijdelijk geen gezag omdat de ouder onder curatele staat en de niet-ouder overleden is."
+  unless enige_ouder.belet is "onder curatele"
+    and partner.belet is "minderjarig"
+    then "Tijdelijk geen gezag omdat ouder onder curatele staat en niet-ouder minderjarig is."
+  unless enige_ouder.belet is "minderjarig"
+    and partner.belet is "overleden"
+    then "Tijdelijk geen gezag omdat ouder minderjarig is en niet-ouder overleden is."
+  unless enige_ouder.belet is "minderjarig"
+    and partner.belet is "onder curatele"
+    then "Tijdelijk geen gezag omdat ouder minderjarig is en niet-ouder onder curatele staat."

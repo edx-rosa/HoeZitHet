@@ -1,0 +1,12 @@
+spec leeftijd
+"""
+Iemand is minderjarig tot de achttiende verjaardag, gerekend op de peildatum.
+"""
+
+uses lemma units
+
+data geboortedatum: date
+  -> help "Wanneer is deze persoon geboren?"
+
+rule minderjarig:
+  geboortedatum > now - 18 year

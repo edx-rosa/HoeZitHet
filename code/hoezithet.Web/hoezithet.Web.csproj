@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\hoezithet.ServiceDefaults\hoezithet.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <!-- Restore npm packages (the Lemma engine) when node_modules is missing or package-lock.json changed. -->
+  <Target Name="NpmInstall" BeforeTargets="Build" Inputs="package.json;package-lock.json" Outputs="node_modules/.package-lock.json">
+    <Exec Command="npm ci" />
+  </Target>
+
+  <!-- Publish (and so the container image) carries the Lemma engine and the Lemma specs:
+       Program.cs serves them from node_modules/@lemmabase/lemma-engine and open-algoritme
+       under the content root. Added in a target, so the files npm ci just restored are found. -->
+  <Target Name="PublishLemmaFiles" BeforeTargets="AssignTargetPaths" DependsOnTargets="NpmInstall">
+    <ItemGroup>
+      <_LemmaEngineFile Include="node_modules/@lemmabase/lemma-engine/**" />
+      <_LemmaSpecFile Include="../../open-algoritme/*.lemma" />
+      <Content Include="@(_LemmaEngineFile)" Link="node_modules/@lemmabase/lemma-engine/%(_LemmaEngineFile.RecursiveDir)%(_LemmaEngineFile.Filename)%(_LemmaEngineFile.Extension)" CopyToPublishDirectory="PreserveNewest" />
+      <Content Include="@(_LemmaSpecFile)" Link="open-algoritme/%(_LemmaSpecFile.Filename)%(_LemmaSpecFile.Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+</Project>

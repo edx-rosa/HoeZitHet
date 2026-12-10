@@ -53,3 +53,11 @@ htmlcov/
 
 # Simulation output
 results/
+
+# Node
+node_modules/
+
+# .NET
+bin/
+obj/
+*.user

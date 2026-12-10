@@ -1,0 +1,36 @@
+spec persoon
+"""
+Iemand die gezag over het kind kan hebben: ouder1, ouder2 of de partner van de enige ouder.
+"""
+
+uses leeftijd
+  -> with geboortedatum: geboortedatum
+
+data geboortedatum: date
+  -> help "Wanneer is deze persoon geboren?"
+
+data overleden: boolean
+  -> suggest false
+  -> help "Is deze persoon overleden?"
+
+data curatele: boolean
+  -> suggest false
+  -> help "Staat deze persoon onder curatele?"
+
+rule belet:
+  veto "Deze persoon kan gezag hebben"
+  unless leeftijd.minderjarig then "minderjarig"
+  unless curatele             then "onder curatele"
+  unless overleden            then "overleden"
+
+rule kan_gezag_hebben:
+  belet is veto
+
+rule geen_gezag_omdat:
+  veto "Deze persoon kan gezag hebben"
+  unless belet is "minderjarig"
+    then "Tijdelijk geen gezag omdat de ouder minderjarig is."
+  unless belet is "onder curatele"
+    then "Tijdelijk geen gezag omdat de ouder onder curatele staat."
+  unless belet is "overleden"
+    then "Tijdelijk geen gezag omdat de ouder overleden is."

@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "hoezithet.AppHost/hoezithet.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.1"
+  }
+}
