@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept · Algoritmeregister 2.0</title>
+<link rel="stylesheet" href="vendor/voorbeeld-theme.css">
+<link rel="stylesheet" href="vendor/utrecht-components.css">
+<link rel="stylesheet" href="thema.css">
+</head>
+<!-- The only line that names the algorithm: which translation file (uitleg/<id>.yaml) this page shows. -->
+<body data-vertaling="gezag" class="voorbeeld-theme hoezithet-theme utrecht-document utrecht-document--surface">
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span><strong>Concept</strong> Voorbeeldpagina van team HoeZitHet, geen pagina van het echte Algoritmeregister.</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="site"><span class="name">Algoritmeregister</span></div>
+  </div>
+</header>
+
+<main class="utrecht-page-content">
+<div class="wrap">
+
+<div class="breadcrumb" id="breadcrumb"></div>
+
+<div class="intro">
+  <p class="utrecht-pre-heading" id="organisatie"></p>
+  <h1 class="utrecht-heading-1" id="titel"></h1>
+  <div class="chips" id="labels"></div>
+</div>
+
+<!-- Case mode: only visible when the page is opened through a link from a decision -->
+<section id="casus" class="block boxed new" aria-live="polite">
+  <h2 class="utrecht-heading-2">Uw aanvraag: zo is de uitkomst bepaald <span class="pin">Nieuw 3 · route van een besluit</span></h2>
+  <p class="note">Een burger komt hier via de link in een besluit. De link bevat alleen de antwoorden op de vragen van het algoritme en de versie van de regels. Geen naam, geen BSN.</p>
+  <div class="casusbox">
+    <div class="from" id="casusFrom"></div>
+    <div id="casusResult" class="result" style="border-left:0"></div>
+  </div>
+</section>
+
+<section class="block boxed filled">
+  <h2 class="utrecht-heading-2">In het kort <span class="pin fill">Aangevuld · in B1</span></h2>
+  <p class="note fill" id="kortNoot"></p>
+  <div id="kort"></div>
+  <h3 class="utrecht-heading-3">De mogelijke uitkomsten</h3>
+  <ul class="outcomes" id="uitkomsten"></ul>
+</section>
+
+<section class="block boxed filled">
+  <h2 class="utrecht-heading-2">Waar telt deze uitkomst mee? <span class="pin fill">Aangevuld · besluiten</span></h2>
+  <p class="note fill" id="besluitenNoot"></p>
+  <div id="besluiten"></div>
+</section>
+
+<section id="probeer" class="block boxed new">
+  <h2 class="utrecht-heading-2">Probeer het zelf <span class="pin">Nieuw 2 · rekent met de echte regels</span></h2>
+  <p class="note">De antwoorden gaan naar de openbare regels op LemmaBase, met een vaste versie. De uitkomst komt dus uit dezelfde regels die de gemeente gebruikt, niet uit een nagemaakte versie. Lukt dat niet, dan toont de pagina een vooraf berekende uitkomst van dezelfde regels. Alle teksten komen uit één vertaalbestand, met per zin een bron.</p>
+  <p class="utrecht-paragraph">Beantwoord de vragen over een gezin en zie welke uitkomst het algoritme geeft, en langs welke vragen het daar komt. Er wordt niets bewaard.</p>
+  <p class="utrecht-paragraph small dekking" id="dekking"></p>
+  <div class="grid2">
+    <form id="form" class="panel utrecht-form" onsubmit="return false"></form>
+    <div id="tryResult" class="panel result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="block boxed filled">
+  <h2 class="utrecht-heading-2">Klopt er iets niet? <span class="pin fill">Aangevuld · route voor burgers</span></h2>
+  <p class="note fill" id="kloptNoot"></p>
+  <div class="grid2" id="klopt"></div>
+  <p class="utrecht-paragraph small muted" style="margin-top:14px" id="kloptSlot"></p>
+</section>
+
+<section class="block">
+  <h2 class="utrecht-heading-2">Registratie</h2>
+  <dl class="utrecht-data-list utrecht-data-list--rows" id="registratie"></dl>
+</section>
+
+<section class="block boxed new">
+  <details class="control" id="control">
+    <summary>Voor controle: de regels, de versie en de controles <span class="pin">Nieuw 1</span></summary>
+    <p class="utrecht-paragraph">Voor juristen, toezichthouders, journalisten en ontwikkelaars. Burgers hebben dit niet nodig. Vergelijk het met <a class="utrecht-link" href="https://wetten.overheid.nl">wetten.overheid.nl</a>: de bron die iedereen mag controleren.</p>
+    <table class="utrecht-table utrecht-table--html-table">
+      <tbody class="utrecht-table__body" id="controlTable"></tbody>
+    </table>
+    <p class="utrecht-paragraph small">Zelf narekenen, zonder sleutel:</p>
+    <pre class="utrecht-code-block" id="curl"></pre>
+  </details>
+</section>
+
+</div>
+</main>
+
+<footer class="utrecht-page-footer">
+  <div class="wrap" id="over"></div>
+</footer>
+
+<script src="vertaling.js"></script>
+<script src="uitleg/gezag.js"></script>
+<script src="uitleg/gezag-beslissing.js"></script>
+<script src="uitkomsten.js"></script>
+<script src="controles/controle-a.js"></script>
+<script src="controles/controle-b.js"></script>
+<script src="controles/controle-c.js"></script>
+<script src="register.js"></script>
+</body>
+</html>
