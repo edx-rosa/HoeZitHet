@@ -1,13 +1,15 @@
 # Lemma for the Open Algoritme challenge: what's possible now and later
 
 *OneGov #3, challenge 4 "Open Algoritme". Written 10 December 2026.*
-*Sources: the LemmaBase repo `@govtechnl/open-algoritme`, the Lemma docs (v0.9.x) and the starter repo `govtechnl/onegov3-open-algoritme`.*
+*Sources: the LemmaBase repo `@govtechnl/open-algoritme`, the Lemma docs (v0.11.5) and the starter repo `govtechnl/onegov3-open-algoritme`.*
 
 ---
 
 ## 1. Summary
 
 Lemma is a pure, declarative, open-source language for business rules. Its specs are meant to be readable by non-programmers and to evaluate deterministically, and a rule returns either a value or a **Veto**. You can ask for a structured explanation (`explain: true` / `--explain`). That is close to what the challenge asks for: *a resident should understand how a gezag decision came about and be able to decide whether to object.*
+
+The current release is **0.11.5**. It is not v1 yet, and it is already adopted in the market. Pin the version you build on; the language itself is past the experimental stage.
 
 GovTechNL has **already published the gezag rules in Lemma** on LemmaBase (`@govtechnl/open-algoritme`). So the realistic plan is **not** to rewrite gezag from scratch. Use those specs as the single source of truth and build the explanation, UI and checks around them in whatever language fits each part.
 
@@ -40,6 +42,8 @@ Each spec has four views: **Evaluate**, **Wizard** (guided questions), **Visuali
 
 - Draft `gezag_reisdocument.lemma` (spec `gezag_minderjarige`), **not yet tested with the engine**
 - Click-through prototype (cases Mees and Noor), FigJam decision tree
+
+The `gezag` spec has already been **shadow-run against RvIG's Java `brp-api-gezag`** on the same inputs, to find differences.
 
 > **Quick win:** fork `@govtechnl/open-algoritme` and build on `gezag` with a thin layer for travel documents. Don't maintain a second gezag implementation next to it.
 
@@ -116,8 +120,8 @@ scenarios.json ──► Python (tooling/) ──HTTP/CLI──► lemma server 
 - Wizard questions come from `missing_data`. The explanation screen comes from the explain tree.
 - **Privacy by design:** BRP facts never leave the resident's device. That supports the theme of digital autonomy and sovereignty.
 
-**C. Lemma next to the Java original (for RvIG later)**
-- Run both the Java `brp-api-gezag` and the Lemma spec on the same input (shadow mode).
+**C. Lemma next to the Java original**
+- The shadow-run is already done: the Lemma spec and Java `brp-api-gezag` have been run on the same input.
 - Any difference is either a bug in one of them or a gap in the documentation. Over time the Lemma spec can become the readable, published "law-as-code" and the Java code its implementation, or be replaced by it.
 
 **D. Lemma + LLM (within the challenge rules)**
@@ -160,14 +164,13 @@ scenarios.json ──► Python (tooling/) ──HTTP/CLI──► lemma server 
 - **Temporal versions for law changes:** publish the future gezag rules early as a dated spec so residents and municipalities can see the effect beforehand.
 - **Reusable building blocks:** `leeftijd`, `persoon`, `gezag` used by other services (travel documents, school enrolment, medical consent, allowances).
 - **"Why this decision?" button** on government decisions, reproducible for that date via `--effective`.
-- **Shadow-run against the Java implementation** at RvIG to find differences.
 - **Objection support:** show which facts the outcome depends on (explain tree). If a fact is wrong (e.g. wrongly registered in the RNI), the resident can see exactly what to correct.
 
 ---
 
 ## 7. Risks and limits
 
-- **Young language:** engine 0.9.x. Syntax and APIs may still change, so pin versions.
+- **Pre-1.0, already in use:** current release 0.11.5. It is not v1 yet, so pin the version. The language is already adopted in the market.
 - **No native Python SDK:** use HTTP/CLI. Watch out for the unrelated `lemma-sdk` package.
 - **No network in the engine:** registry imports need `lemma fetch` first.
 - **Correctness ≠ readability:** a readable spec can still be legally wrong. The 294 scenarios and a lawyer's review stay necessary.
