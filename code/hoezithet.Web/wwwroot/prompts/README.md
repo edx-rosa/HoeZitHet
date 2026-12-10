@@ -10,6 +10,22 @@ Drie varianten vatten die uitleg samen voor een medewerker Burgerzaken, met een 
 | [2-besluitmotivering.md](2-besluitmotivering.md) | Besluit voorbereiden | Feiten, toegepaste regel en conclusie, bruikbaar als basis voor de motivering |
 | [3-controle.md](3-controle.md) | Vier-ogencontrole, of twijfel | Doorslaggevende gegevens, onzekere of ontbrekende gegevens, wat te controleren |
 
+## Prompts voor de aanvrager
+
+Twee varianten voor de inwoner die het reisdocument aanvroeg, op taalniveau B1. Elk antwoord heeft altijd drie
+delen: **Uitslag**, **Waarom** en **Wat kunt u doen?**. Bij "Wat kunt u doen?" kiest het model alleen uit een vaste
+lijst stappen in de prompt, zodat het geen stappen verzint.
+
+| Bestand | Wanneer | Wat de aanvrager krijgt |
+|---|---|---|
+| [4-uitleg-aanvrager.md](4-uitleg-aanvrager.md) | Scherm "Hoe zit het?" | Uitleg van de uitslag, waarom, en de volgende stappen |
+| [5-vraag-aanvrager.md](5-vraag-aanvrager.md) | De aanvrager stelt een eigen vraag | Antwoord op die vraag in dezelfde drie delen |
+
+Extra invulplekken voor prompt 4 en 5:
+
+- `{aanvraag}`: wie de aanvraag deed (bijvoorbeeld "ouder 1"), de voornaam van het kind en het aangevraagde document.
+- `{vraag}` (alleen prompt 5): de vraag van de aanvrager, letterlijk.
+
 ## Invoer
 
 Elke prompt heeft een systeemdeel en een gebruikersdeel. "Leg uit" (`UitlegChat` in hoezithet.ApiService) gebruikt
