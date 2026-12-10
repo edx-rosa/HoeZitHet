@@ -1,6 +1,6 @@
 # Team HoeZitHet
 
-Our work for OneGov #3, challenge 4 Open Algoritme.
+Exploration notes for OneGov #3, challenge 4 Open Algoritme. The prototype is in [code/](../../code/).
 
 | | |
 |---|---|

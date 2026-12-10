@@ -40,8 +40,7 @@ Each spec has four views: **Evaluate**, **Wizard** (guided questions), **Visuali
 
 ### In our own project ("Hoe zit het?")
 
-- Draft `gezag_reisdocument.lemma` (spec `gezag_minderjarige`), **not yet tested with the engine**
-- Click-through prototype (cases Mees and Noor), FigJam decision tree
+The prototype is in [code/](code/). It runs `open-algoritme/gezag.lemma` in the browser. See [code/README.md](code/README.md).
 
 The `gezag` spec has already been **shadow-run against RvIG's Java `brp-api-gezag`** on the same inputs, to find differences.
 
@@ -147,6 +146,8 @@ scenarios.json ──► Python (tooling/) ──HTTP/CLI──► lemma server 
 
 ## 6. Possible solutions: now (hackathon) → later
 
+The hackathon prototype is [code/](code/). The list below is earlier planning.
+
 ### Now (before the 14:00 deadline)
 1. **Fork** `@govtechnl/open-algoritme` and link it in the submission as the "rules source".
 2. Run the **Mees** and **Noor** cases through Evaluate/`--explain` and show the explain output next to our plain-language screen in the pitch: *"every sentence on this screen comes from this rule."*
@@ -175,7 +176,6 @@ scenarios.json ──► Python (tooling/) ──HTTP/CLI──► lemma server 
 - **No network in the engine:** registry imports need `lemma fetch` first.
 - **Correctness ≠ readability:** a readable spec can still be legally wrong. The 294 scenarios and a lawyer's review stay necessary.
 - **Explain tree ≠ explanation for residents:** the trace is technical. The translation to B1 language (templates, possibly an LLM) is where the real work is.
-- **Our own draft is untested:** don't present it as working before running it through the engine.
 - **Pure/declarative:** BRP queries, authentication and logging must live outside Lemma.
 
 ---

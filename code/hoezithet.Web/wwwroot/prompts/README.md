@@ -1,7 +1,8 @@
 # Prompts voor de zaakbehandelaar
 
-Drie varianten om de uitkomst van de rekenregel `gezag` (open-algoritme/gezag.lemma) samen te vatten
-voor een medewerker Burgerzaken, met een motivering. Elke variant dient een ander moment in de behandeling:
+These prompts turn Lemma's deterministic, proven explanation into readable B1 Dutch. They do not decide gezag. The outcome and the facts come from the engine (`open-algoritme/gezag.lemma`); the model only rephrases them.
+
+Drie varianten vatten die uitleg samen voor een medewerker Burgerzaken, met een motivering. Elke variant dient een ander moment in de behandeling:
 
 | Bestand | Wanneer | Wat de medewerker krijgt |
 |---|---|---|

@@ -1,4 +1,4 @@
-> **Team HoeZitHet** · This is our team repository, built on the starter repository [govtechnl/onegov3-open-algoritme](https://github.com/govtechnl/onegov3-open-algoritme). Our work is in [submissions/hoezithet/](submissions/hoezithet/). Start with the [verkenningspagina](https://edx-rosa.github.io/HoeZitHet/submissions/hoezithet/verkenning/) and the [brainstormkit](submissions/hoezithet/verkenning/brainstormkit.md).
+> **Team HoeZitHet** · This is our team repository, built on the starter repository [govtechnl/onegov3-open-algoritme](https://github.com/govtechnl/onegov3-open-algoritme). The prototype is in [code/](code/). The Lemma specs it runs are in [open-algoritme/](open-algoritme/): [gezag.lemma](open-algoritme/gezag.lemma), [persoon.lemma](open-algoritme/persoon.lemma), [leeftijd.lemma](open-algoritme/leeftijd.lemma). How to run it: [code/README.md](code/README.md). Exploration notes: [submissions/hoezithet/](submissions/hoezithet/).
 
 # OneGov #3 | Open Algoritme
 
@@ -36,14 +36,18 @@ The full brief is in [CHALLENGE.md](CHALLENGE.md). New teams start with [START_H
 | [data/uitleg/gezag.yaml](data/uitleg/gezag.yaml) | Plain-language templates per outcome type | First draft, improve it |
 | [data/besluiten/](data/besluiten/) | A decision in which gezag counts: a travel document for a minor | Available (fictional procedure) |
 | [data/schemas/](data/schemas/) | JSON Schemas for the test cases and the registration snapshot | Available |
-| [tooling/](tooling/) | Optional Python starter: spec parser, register reader, registration check (Laag 2), explanation builder (Laag 1) | Available |
-| [submissions/](submissions/) | Where your team's work goes if you build in a fork of this repository | Empty |
+| [open-algoritme/](open-algoritme/) | The Lemma specs the prototype evaluates: [gezag.lemma](open-algoritme/gezag.lemma), [persoon.lemma](open-algoritme/persoon.lemma), [leeftijd.lemma](open-algoritme/leeftijd.lemma) | Rules source. Start here for the logic |
+| [code/](code/) | HoeZitHet prototype: runs those specs in the browser, explanation for a travel document | Team submission. See [code/README.md](code/README.md) |
+| [tooling/](tooling/) | Optional Python starter: spec parser, register reader, registration check (Laag 2), explanation builder (Laag 1) | Starter |
+| [submissions/hoezithet/](submissions/hoezithet/) | Exploration page and brainstorm notes | Team notes |
 | [resources/OneGov3_Challenge_Brief_Open_Algoritme.pdf](resources/OneGov3_Challenge_Brief_Open_Algoritme.pdf) | The Dutch challenge brief (authoritative) | Available (v1.0) |
 | [resources/](resources/) | Source material: the Dutch brief; pre-hackathon slides follow | Available |
 
 **The algorithm is real, the persons are not.** Every person in this repository comes from RvIG's test cases and uses a test number instead of a real citizen service number (BSN). No real personal data passes through the challenge.
 
 ## Quick start
+
+To run our prototype, see [code/README.md](code/README.md). The commands below are the GovTechNL starter.
 
 ```bash
 cd tooling
