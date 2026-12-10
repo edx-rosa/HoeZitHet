@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gezag bepalen – rekenregel</title>
+<script type="importmap">{"imports":{"@lemmabase/lemma-engine":"/lib/lemma-engine/lemma.js"}}</script>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="gezag-rekenregel.css">
+<style>
+/* Formulier om de Lemma-spec `gezag` (open-algoritme/) live door te rekenen.
+   Stijl volgt index.html: lintblauw, hemelblauw, Rijksgeel voor wat telde. */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "RO Sans",Verdana,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+.gh{background:var(--lint);color:#fff;padding:14px clamp(16px,4vw,40px);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.gh h1{margin:0;font-size:20px;font-weight:700}
+.gh span{font-size:14px;opacity:.85}
+.gh a{color:#fff;margin-left:auto;font-size:14px}
+
+.wrap{max-width:1280px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 64px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+@media (max-width:960px){.wrap{grid-template-columns:1fr}.out{position:static!important;max-height:none!important}}
+
+.out{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:16px}
+</style>
+</head>
+<body>
+<header class="gh">
+  <h1>Gezag bepalen</h1>
+  <span>Rekent de Lemma-spec <code>gezag</code> uit <code>open-algoritme/</code> door, in uw browser</span>
+  <a href="/">Terug naar Hoe zit het?</a>
+</header>
+
+<div class="wrap">
+  <main>
+    <div class="bar">
+      <div>
+        <span class="lbl" id="presetLbl">Voorbeelden</span>
+        <div class="presets" id="presets" role="group" aria-labelledby="presetLbl"></div>
+      </div>
+      <div>
+        <label class="lbl" for="peildatum">Peildatum</label>
+        <input type="date" id="peildatum">
+      </div>
+    </div>
+    <form id="form" autocomplete="off" onsubmit="return false"></form>
+  </main>
+
+  <aside class="out" aria-label="Uitkomst">
+    <div class="card res" id="res" aria-live="polite"><p class="status">Rekenregels laden…</p></div>
+    <details class="card fold">
+      <summary><h2>Uitleg van Lemma</h2></summary>
+      <p class="hint" style="margin:0 0 10px">Hoe de regel <code>gezag</code> tot deze uitkomst kwam. Klap een stap open voor de voorwaarden en gegevens die Lemma gebruikte.</p>
+      <div class="tree" id="explain"></div>
+    </details>
+    <details class="card fold">
+      <summary><h2>Vragen uit het hoofdstroomschema</h2></summary>
+      <ol class="q" id="questions"></ol>
+      <p class="hint">Alleen de vragen die voor dit kind gesteld worden. Volgens hoofdstroomschema v2.2.1 van RvIG.</p>
+    </details>
+    <div class="card">
+      <details class="json">
+        <summary>Invoer voor de engine (JSON)</summary>
+        <pre id="json"></pre>
+      </details>
+    </div>
+  </aside>
+</div>
+
+<script type="module">
+import { loadEngine, createGezag, PRESETS, errorText } from './gezag-rekenregel.js';
+
+const $ = (id) => document.getElementById(id);
+const presets = $('presets');
+let gezag;
+
+function markPreset(i) {
+  [...presets.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+}
+function loadPreset(i) {
+  gezag.setData(PRESETS[i][1]);
+  markPreset(i);
+}
+
+async function start() {
+  $('peildatum').value = new Date().toISOString().slice(0, 10);
+  const { engine, schema } = await loadEngine();
+  gezag = createGezag({
+    engine, schema,
+    slots: { res: $('res'), form: $('form'), explain: $('explain'), questions: $('questions'), json: $('json') },
+    peildatum: () => $('peildatum').value || null,
+    onEdit: () => markPreset(null),
+  });
+  // Recalculate when leaving the peildatum (or on Enter), not while typing.
+  let peil = $('peildatum').value;
+  const peilLeave = () => { if ($('peildatum').value !== peil) { peil = $('peildatum').value; gezag.evaluate(); } };
+  $('peildatum').addEventListener('blur', peilLeave);
+  $('peildatum').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); peilLeave(); } });
+  presets.append(...PRESETS.map(([name], i) => {
+    const b = document.createElement('button');
+    Object.assign(b, { type: 'button', className: 'chipbtn', textContent: name, onclick: () => loadPreset(i) });
+    b.setAttribute('aria-pressed', 'false');
+    return b;
+  }));
+  loadPreset(0);
+}
+start().catch((err) => {
+  $('res').className = 'card res err';
+  $('res').innerHTML = '<p class="res-kicker">Laden mislukt</p><p></p>';
+  $('res').lastChild.textContent = errorText(err);
+});
+</script>
+</body>
+</html>

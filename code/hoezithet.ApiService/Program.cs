@@ -9,7 +9,9 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
 builder.Services.Configure<GreenPtOptions>(builder.Configuration.GetSection("GreenPT"));
-builder.Services.AddHttpClient<HandboekChat>(client => client.Timeout = TimeSpan.FromSeconds(90));
+builder.Services.AddHttpClient<GreenPtChat>(client => client.Timeout = TimeSpan.FromSeconds(90));
+builder.Services.AddTransient<HandboekChat>();
+builder.Services.AddTransient<UitlegChat>();
 
 var app = builder.Build();
 
@@ -37,8 +39,26 @@ app.MapPost("/handboek", async (HandboekVraag body, HandboekChat chat, Cancellat
 })
 .WithName("VraagHetHandboek");
 
+// "Leg uit" on the page Gezag bepalen: the case, the Lemma explanation and the engine input, as context.
+app.MapPost("/uitleg", async (UitlegVraag body, UitlegChat chat, CancellationToken ct) =>
+{
+    var uitleg = body.Uitleg?.Trim() ?? "";
+    var invoer = body.Invoer?.Trim() ?? "";
+    if (uitleg.Length is 0 or > 20000 || invoer.Length > 20000)
+    {
+        return Results.BadRequest(new { error = "Geef de uitleg van Lemma (tot 20000 tekens) en de invoer mee." });
+    }
+
+    var antwoord = await chat.ExplainAsync(UitlegChat.ZaakTekst(body.Zaak), uitleg, invoer, ct);
+    return antwoord is null
+        ? Results.Problem("De uitleg kon nu niet gemaakt worden.", statusCode: 502)
+        : Results.Ok(antwoord);
+})
+.WithName("LegUit");
+
 app.MapDefaultEndpoints();
 
 app.Run();
 
 record HandboekVraag(string? Vraag);
+record UitlegVraag(string? Uitleg, string? Invoer, ZaakGegevens? Zaak);

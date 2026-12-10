@@ -1,5 +1,9 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
+// Deployment target for `aspire deploy`: an Azure Container Apps environment
+// (with a container registry, a Log Analytics workspace and the Aspire dashboard).
+builder.AddAzureContainerAppEnvironment("env");
+
 // GreenPT API key: a secret parameter. Set it with
 //   dotnet user-secrets set "Parameters:greenpt-api-key" "<key>" --project hoezithet.AppHost
 // or the dashboard will ask for it at startup.

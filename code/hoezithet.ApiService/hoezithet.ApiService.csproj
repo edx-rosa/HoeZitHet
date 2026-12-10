@@ -16,6 +16,8 @@
 
   <ItemGroup>
     <None Update="Handboek.md" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The prompts live with the web frontend (wwwroot/prompts); "Leg uit" reads prompt 1 from the output folder. -->
+    <None Include="..\hoezithet.Web\wwwroot\prompts\*.md" Link="prompts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

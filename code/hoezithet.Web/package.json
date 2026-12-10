@@ -1,0 +1,8 @@
+{
+  "name": "hoezithet-web",
+  "private": true,
+  "description": "Browser dependencies for the HoeZitHet web frontend.",
+  "dependencies": {
+    "@lemmabase/lemma-engine": "0.11.5"
+  }
+}

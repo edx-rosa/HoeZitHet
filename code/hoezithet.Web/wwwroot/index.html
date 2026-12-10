@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hoe zit het? – UI</title>
 <meta name="claude:search" content="Klikbaar prototype van 'Hoe zit het?', een app die inwoners uitlegt hoe een rekenregel over ouderlijk gezag hun paspoortaanvraag beïnvloedt. Eén pagina in de stijl van de rijkshuisstijl, met lintblauwe balk en hemelblauwe knoppen met zijbalk, inhoud en een inspector met bronnen. Via #noor en #eigenaar in de link opent een tweede fictieve casus of het scherm voor de eigenaar van de rekenregel.">
+<script type="importmap">{"imports":{"@lemmabase/lemma-engine":"/lib/lemma-engine/lemma.js"}}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 <style>
 /* VOICE: kalm, helder, B1-taal; een overheidsdienst die uitlegt in plaats van beslist
@@ -29,6 +30,7 @@ dialog.hbd::backdrop{background:rgba(0,0,0,.45)}
 .hbd-x:focus-visible,.hbd .btn:focus-visible{outline:3px solid #154273;outline-offset:2px}
 .hbd-b{padding:20px 24px 8px}
 .hbd-b p{margin:0 0 12px}
+.hbd-b h3{margin:18px 0 8px;font-size:18px}.hbd-b h3:first-child{margin-top:0}
 .hbd-f{display:flex;justify-content:flex-end;padding:8px 24px 20px}
 </style>
 </head>
@@ -598,7 +600,7 @@ label.f input[type=text]{border-radius:0!important;border:1px solid #6B6B6B!impo
 .badge-ar{font-size:12px;transition:transform .15s}
 .sttip{position:absolute;left:-2px;bottom:calc(100% + 6px);z-index:5;background:#1D1D1F;color:#fff;font-size:13px;font-weight:600;padding:6px 10px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.18);clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0;transition:opacity .12s;pointer-events:none}
 .wr:hover .sttip,.wr:focus-visible .sttip{clip:auto;clip-path:none;opacity:1}
-.kdot{display:inline-flex;align-items:center;gap:8px}
+
 .whead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .wctl{display:flex;gap:8px;flex-wrap:wrap}
 .wdd{position:relative}
@@ -618,14 +620,13 @@ label.f input[type=text]{border-radius:0!important;border:1px solid #6B6B6B!impo
 .kinfo:hover,.kinfo:focus-visible{color:#000}
 .ktip{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:5;background:#1D1D1F;color:#fff;font-size:14px;line-height:1.45;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .12s;pointer-events:none}
 .kinfo:hover+.ktip,.kinfo:focus-visible+.ktip{opacity:1;visibility:visible}
-.sdot{flex:none;width:10px;height:10px;border-radius:50%;background:#8E8E93}
-.sdot.y{background:#D52B1E}.sdot.u{background:#01689B}.sdot.g{background:#39870C}
+
 button.wr:hover .stbtn,button.wr:focus-visible .stbtn{background:#F3F7FA}
 button.wr:hover .stbtn:not(.done) .badge-ar,button.wr:focus-visible .stbtn:not(.done) .badge-ar{transform:translateX(3px)}
 .kpi small{font-size:14px;color:#4F4F4F;line-height:1.35}
 .wl{list-style:none;margin:0;padding:0}
 .wl li{border-top:1px solid #E6E6EA}
-.wr{width:100%;display:grid;grid-template-columns:120px minmax(0,1.4fr) minmax(0,1.3fr) 190px 70px;gap:14px;align-items:center;padding:14px 18px;background:none;border:0;text-align:left;font:inherit;font-size:15px;color:#000;line-height:1.4}
+.wr{width:100%;display:grid;grid-template-columns:130px minmax(0,1.2fr) minmax(0,1fr) 70px;gap:14px;align-items:center;padding:14px 18px;background:none;border:0;text-align:left;font:inherit;font-size:15px;color:#000;line-height:1.4}
 button.wr{cursor:pointer}button.wr:hover{background:#F3F7FA}
 .wr .k{font-size:13px;color:#4F4F4F}
 .wr .badge{justify-self:start}
@@ -641,7 +642,7 @@ button.wr{cursor:pointer}button.wr:hover{background:#F3F7FA}
 .ta{font:inherit;border:1px solid #6B6B6B;padding:10px 12px;font-weight:400;resize:vertical}
 .sel{min-height:46px;border:1px solid #6B6B6B;font:inherit;font-weight:400;padding:0 10px;background:#fff}
 .linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}
-@media (max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wr{grid-template-columns:minmax(0,1fr) auto}.wr>:nth-child(1),.wr>:nth-child(3),.wr>:nth-child(5){display:none}.wh{display:none}}
+@media (max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wr{grid-template-columns:minmax(0,1fr) auto}.wr>:nth-child(1),.wr>:nth-child(4){display:none}.wh{display:none}}
 .fpickrow{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:14px}
 .fpick{cursor:pointer;position:relative}
 .fpick:focus-within{outline:3px solid var(--geel);box-shadow:0 0 0 6px #000!important}
@@ -669,6 +670,7 @@ button.wr{cursor:pointer}button.wr:hover{background:#F3F7FA}
 </div></div>
 
 <dialog class="hbd" id="hbdlg" aria-labelledby="hbdT"><div class="hbd-h"><h2 id="hbdT">Antwoord uit het handboek</h2><button type="button" class="hbd-x" data-hbclose aria-label="Sluiten"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="hbd-b" id="hbdB" aria-live="polite"></div><div class="hbd-f"><button type="button" class="btn fill" data-hbclose>Sluiten</button></div></dialog>
+<dialog class="hbd" id="lgdlg" aria-labelledby="lgdT"><div class="hbd-h"><h2 id="lgdT">Dossieroverzicht</h2><button type="button" class="hbd-x" data-lgclose aria-label="Sluiten"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="hbd-b" id="lgdB" aria-live="polite"></div><div class="hbd-f"><button type="button" class="btn fill" data-lgclose>Sluiten</button></div></dialog>
 <script>
 {
 const CASES={
@@ -858,11 +860,12 @@ function vEigenaar(){const tab=S.step==='check'?'check':'signaal';
  return `<div><h1 class="lt">Wat de registratie mist voor een goede uitleg</h1><p class="sub">11 vragen, gecontroleerd op 24 november 2026. Dezelfde vragen werken voor elk algoritme.</p></div>
  <div class="grp"><div class="card">${R.map(r=>`<div class="row"><div class="k"><b>${r[1]}</b><br><span style="font-size:15px;color:var(--ink2)">${r[2]}</span><br><span class="code" style="color:var(--ink2)">${r[0]}</span></div><span class="badge ${r[3]}">${r[4]}</span></div>`).join('')}</div></div>`}
 
-function sideA(){const items=[['dash','Dashboard','fa-gauge'],['zaak','Zaak beoordelen','fa-folder-open'],['handboek','Handboek en regels','fa-book']];
+function sideA(){const items=[['dash','Dashboard','fa-gauge'],['gezag','Gezag bepalen','fa-scale-balanced'],['handboek','Handboek en regels','fa-book']];
  return `<div class="panel"><h2 class="ptitle">Werkportaal</h2><ul class="stp">${items.map(s=>`<li><button data-go="${s[0]}" ${S.step===s[0]?'aria-current="step"':''}><span class="sti"><i class="fa-solid ${s[2]}" aria-hidden="true"></i>${s[1]}</span></button></li>`).join('')}</ul></div>
  <div class="panel links"><ul><li><button data-go="handboek"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Vraag het handboek</button></li><li><button data-act="viewas"><i class="fa-solid fa-eye" aria-hidden="true"></i>Bekijk wat de inwoner ziet</button></li><li><a class="lkb" href="#start"><i class="fa-solid fa-house" aria-hidden="true"></i>Naar het startscherm</a></li></ul><p class="ref">Ingelogd als A. de Wit, Burgerzaken</p></div>`}
-function crumbA(){const n={dash:'Dashboard',zaak:'Zaak '+(S.cas==='noor'?'BZ-2026-04802':'BZ-2026-04817'),handboek:'Handboek en regels'}[S.step]||'Dashboard';
- return `<nav aria-label="Kruimelpad"><ol class="bc">${S.step==='dash'?`<li aria-current="page"><span class="tile">Werkportaal</span></li>`:`<li><button data-go="dash">Werkportaal</button></li><li aria-hidden="true" class="sepx"><i class="fa-solid fa-chevron-right"></i></li><li aria-current="page"><span class="tile">${n}</span></li>`}</ol></nav>`}
+function crumbA(){const zaak='Zaak '+(S.cas==='noor'?'BZ-2026-04802':'BZ-2026-04817'),n={dash:'Dashboard',zaak,gezag:'Gezag bepalen',handboek:'Handboek en regels'}[S.step]||'Dashboard';
+ const sep=`<li aria-hidden="true" class="sepx"><i class="fa-solid fa-chevron-right"></i></li>`;
+ return `<nav aria-label="Kruimelpad"><ol class="bc">${S.step==='dash'?`<li aria-current="page"><span class="tile">Werkportaal</span></li>`:`<li><button data-go="dash">Werkportaal</button></li>${sep}<li aria-current="page"><span class="tile">${n}</span></li>`}</ol></nav>`}
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 function vStart(){return `<div><p class="sub">Prototype · Gemeente Vlietstad (fictief)</p><h1 class="lt" style="margin-top:6px">Hoe zit het? Kies welke kant u wilt zien</h1><p class="sub" style="margin-top:8px">Dezelfde zaak, twee kanten: de inwoner die een bericht krijgt, en de medewerker van Burgerzaken die het besluit neemt.</p></div>
  <div class="roles">
@@ -877,12 +880,14 @@ if(!window.__wdd){window.__wdd=1;
   if(S.wmenu&&!e.target.closest('.wmenu')){S.wmenu=null;render()}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.wmenu){const k=S.wmenu;S.wmenu=null;render();const n=document.querySelector(`[data-wm="${k}"]`);if(n)n.focus()}})}
 if(!window.__wctl){window.__wctl=1;document.addEventListener('change',e=>{const t=e.target;if(t.id==='w-sort'||t.id==='w-filt'){S[t.id==='w-sort'?'wsort':'wfilt']=t.value;const id=t.id;render();const n=$(id);if(n)n.focus()}})}
-function vDash(){const W=[['BZ-2026-04817','Paspoort minderjarige','Mees Jansen','Veto: woont niet in NL','y','Handmatig beoordelen','6 jan','mees'],['BZ-2026-04802','Paspoort minderjarige','Noor Bakker','OG1: één ouder met gezag','u','Wacht op toestemming','23 dec','noor'],['BZ-2026-04795','ID-kaart minderjarige','Sem de Groot','OG2: beide ouders','g','Klaar voor besluit','18 dec',''],['BZ-2026-04788','Paspoort minderjarige','Lina Yilmaz','Veto: uitspraak rechter','y','Handmatig beoordelen','15 dec',''],['BZ-2026-04771','Paspoort minderjarige','Daan Visser','OG2: beide ouders','g','Besluit genomen','—','']];
- const ws=S.wsort||'new',wf=S.wfilt||'all',TD={'6 jan':20270106,'23 dec':20261223,'18 dec':20261218,'15 dec':20261215},urg=r=>r[5]==='Besluit genomen'?3:{y:0,u:1,g:2}[r[4]],num=r=>+r[0].slice(-5);
- const rows=W.filter(r=>wf==='all'||r[5]===wf).sort((a,b)=>ws==='old'?num(a)-num(b):ws==='urg'?(urg(a)-urg(b))||((TD[a[6]]||99999999)-(TD[b[6]]||99999999)):num(b)-num(a));
+// Werkvoorraad: één zaak per persoon. [kenmerk, aanvraag, naam, stip, status, termijn, zaakpagina, persoon-id]
+const WV=[['BZ-2026-04820','Paspoort minderjarige','Yara El Amrani','y','Handmatig beoordelen','8 jan','','yara'],['BZ-2026-04817','Paspoort minderjarige','Mees Jansen','y','Handmatig beoordelen','6 jan','mees','mees'],['BZ-2026-04811','Paspoort minderjarige','Jesse Mulder','y','Handmatig beoordelen','21 dec','','jesse'],['BZ-2026-04809','ID-kaart minderjarige','Fenna Bos','u','Wacht op toestemming','29 dec','','fenna'],['BZ-2026-04802','Paspoort minderjarige','Noor Bakker','u','Wacht op toestemming','23 dec','noor','noor'],['BZ-2026-04795','ID-kaart minderjarige','Sem de Groot','g','Klaar voor besluit','18 dec','','sem'],['BZ-2026-04788','Paspoort minderjarige','Lina Yilmaz','g','Klaar voor besluit','15 dec','','lina'],['BZ-2026-04771','Paspoort minderjarige','Daan Visser','g','Besluit genomen','—','','daan']];
+function vDash(){const W=WV;
+ const ws=S.wsort||'new',wf=S.wfilt||'all',TD={'8 jan':20270108,'6 jan':20270106,'29 dec':20261229,'23 dec':20261223,'21 dec':20261221,'18 dec':20261218,'15 dec':20261215},urg=r=>r[4]==='Besluit genomen'?3:{y:0,u:1,g:2}[r[3]],num=r=>+r[0].slice(-5);
+ const rows=W.filter(r=>wf==='all'||r[4]===wf).sort((a,b)=>ws==='old'?num(a)-num(b):ws==='urg'?(urg(a)-urg(b))||((TD[a[5]]||99999999)-(TD[b[5]]||99999999)):num(b)-num(a));
  return `<div><p class="sub">Burgerzaken · woensdag 9 december 2026</p><h1 class="lt" style="margin-top:6px">Goedemorgen, Anouk</h1></div>
- <div class="kpis">${[['23','Open zaken','','fa-folder-open','Alle aanvragen die nog geen besluit hebben, wat hun status ook is.'],['5','Handmatig beoordelen, de rekenregel gaf een veto','y','fa-user-pen','De rekenregel kon het gezag niet bepalen en gaf een veto. Een medewerker beoordeelt deze zaken zelf.'],['7','Wacht op reactie of toestemming','u','fa-hourglass-half','We wachten op de inwoner: een reactie, een document of de toestemming van een ouder.'],['2','Afgeweken van de rekenregel deze maand','','fa-code-branch','Besluiten waarin een medewerker met een motivering een andere uitkomst koos dan de rekenregel. Elke afwijking gaat als signaal naar de eigenaar van de rekenregel.']].map((k,ki)=>`<div class="kpi">${k[2]?`<span class="badge ${k[2]}" style="align-self:flex-start">${k[2]==='y'?'Actie nodig':'Wacht'}</span>`:'<span class="kpi-sp" aria-hidden="true"></span>'}<b>${k[0]}</b><small>${k[1]} <button type="button" class="kinfo" aria-label="Wat betekent dit?" aria-describedby="ktip${ki}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button><span class="ktip" role="tooltip" id="ktip${ki}">${k[4]}</span></small></div>`).join('')}</div>
- <div class="grp"><div class="whead"><h2>Werkvoorraad</h2><div class="wctl">${[['sort','fa-arrow-down-wide-short','Sorteren',[['new','Nieuwste eerst'],['old','Oudste eerst'],['urg','Meest urgent eerst']],ws],['filt','fa-filter','Filter op status',[['all','Alle statussen'],['Handmatig beoordelen','Beoordelen'],['Wacht op toestemming','Wacht op ouder'],['Klaar voor besluit','Besluiten'],['Besluit genomen','Afgerond']],wf]].map(m=>`<div class="wdd"><button type="button" class="wdb${m[0]==='filt'&&wf!=='all'?' on':''}" data-wm="${m[0]}" aria-haspopup="true" aria-expanded="${S.wmenu===m[0]}" aria-label="${m[2]}: ${(m[3].find(o=>o[0]===m[4])||m[3][0])[1]}" title="${m[2]}: ${(m[3].find(o=>o[0]===m[4])||m[3][0])[1]}"><i class="fa-solid ${m[1]}" aria-hidden="true"></i><i class="fa-solid fa-chevron-down wdc" aria-hidden="true"></i></button>${S.wmenu===m[0]?`<ul class="wmenu" role="menu" aria-label="${m[2]}">${m[3].map(o=>`<li role="none"><button type="button" role="menuitemradio" aria-checked="${m[4]===o[0]}" data-wsel="${m[0]}" data-v="${o[0]}"><i class="fa-solid fa-check" aria-hidden="true"></i>${o[1]}</button></li>`).join('')}</ul>`:''}</div>`).join('')}</div></div><p class="sr" role="status">${rows.length} van ${W.length} zaken</p><div class="card"><div class="wr wh" aria-hidden="true"><span>Kenmerk</span><span>Zaak</span><span>Uitkomst rekenregel</span><span>Status</span><span>Termijn</span></div><ul class="wl">${rows.length?'':'<li class="wr" style="display:block;color:#4F4F4F">Geen zaken met deze status.</li>'}${rows.map(r=>{const inner=`<span class="k kdot"><i class="sdot ${r[4]}" aria-hidden="true"></i>${r[0]}</span><span><b>${r[2]}</b><br><span class="k">${r[1]}</span></span><span>${r[3]}</span><span class="stbtn${r[5]==='Besluit genomen'?' done':''}"><span aria-hidden="true">${({'Handmatig beoordelen':'Beoordelen','Wacht op toestemming':'Wacht op ouder','Klaar voor besluit':'Besluiten','Besluit genomen':'Afgerond'})[r[5]]||r[5]}</span><span class="sttip">${r[5]}</span><i class="fa-solid ${r[5]==='Besluit genomen'?'fa-check':'fa-arrow-right'} badge-ar" aria-hidden="true"></i></span><span>${r[6]}</span>`;return `<li>${r[7]?`<button class="wr" data-act="open" data-cas="${r[7]}">${inner}</button>`:`<div class="wr">${inner}</div>`}</li>`}).join('')}</ul></div><p class="note">Alleen de zaken van Mees en Noor zijn uitgewerkt in dit prototype.</p></div>
+ <div class="kpis">${[['23','Open zaken','','fa-folder-open','Alle aanvragen die nog geen besluit hebben, wat hun status ook is.'],[String(WV.filter(r=>r[4]==='Handmatig beoordelen').length),'Handmatig beoordelen: veto of geen gezag van de rekenregel','y','fa-user-pen','De rekenregel gaf een veto, of er is tijdelijk niemand met gezag. Een medewerker beoordeelt deze zaken zelf.'],[String(WV.filter(r=>r[4]==='Wacht op toestemming').length),'Wacht op reactie of toestemming','u','fa-hourglass-half','We wachten op de inwoner: een reactie, een document of de toestemming van een ouder.'],[String(S.afw?S.afw.size:0),'Afgeweken van de rekenregel deze maand','','fa-code-branch','Besluiten waarin een medewerker met een motivering een andere uitkomst koos dan de rekenregel. Elke afwijking gaat als signaal naar de eigenaar van de rekenregel.']].map((k,ki)=>`<div class="kpi">${k[2]?`<span class="badge ${k[2]}" style="align-self:flex-start">${k[2]==='y'?'Actie nodig':'Wacht'}</span>`:'<span class="kpi-sp" aria-hidden="true"></span>'}<b>${k[0]}</b><small>${k[1]} <button type="button" class="kinfo" aria-label="Wat betekent dit?" aria-describedby="ktip${ki}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button><span class="ktip" role="tooltip" id="ktip${ki}">${k[4]}</span></small></div>`).join('')}</div>
+ <div class="grp"><div class="whead"><h2>Werkvoorraad</h2><div class="wctl">${[['sort','fa-arrow-down-wide-short','Sorteren',[['new','Nieuwste eerst'],['old','Oudste eerst'],['urg','Meest urgent eerst']],ws],['filt','fa-filter','Filter op status',[['all','Alle statussen'],['Handmatig beoordelen','Beoordelen'],['Wacht op toestemming','Wacht op ouder'],['Klaar voor besluit','Besluiten'],['Besluit genomen','Afgerond']],wf]].map(m=>`<div class="wdd"><button type="button" class="wdb${m[0]==='filt'&&wf!=='all'?' on':''}" data-wm="${m[0]}" aria-haspopup="true" aria-expanded="${S.wmenu===m[0]}" aria-label="${m[2]}: ${(m[3].find(o=>o[0]===m[4])||m[3][0])[1]}" title="${m[2]}: ${(m[3].find(o=>o[0]===m[4])||m[3][0])[1]}"><i class="fa-solid ${m[1]}" aria-hidden="true"></i><i class="fa-solid fa-chevron-down wdc" aria-hidden="true"></i></button>${S.wmenu===m[0]?`<ul class="wmenu" role="menu" aria-label="${m[2]}">${m[3].map(o=>`<li role="none"><button type="button" role="menuitemradio" aria-checked="${m[4]===o[0]}" data-wsel="${m[0]}" data-v="${o[0]}"><i class="fa-solid fa-check" aria-hidden="true"></i>${o[1]}</button></li>`).join('')}</ul>`:''}</div>`).join('')}</div></div><p class="sr" role="status">${rows.length} van ${W.length} zaken</p><div class="card"><div class="wr wh" aria-hidden="true"><span>Kenmerk</span><span>Zaak</span><span>Aanvraag</span><span>Termijn</span></div><ul class="wl">${rows.length?'':'<li class="wr" style="display:block;color:#4F4F4F">Geen zaken met deze status.</li>'}${rows.map(r=>{const inner=`<span class="k">${r[0]}</span><span><b>${r[2]}</b></span><span>${r[1]}</span><span>${r[5]}</span>`;return `<li>${r[6]?`<button class="wr" data-act="open" data-cas="${r[6]}">${inner}</button>`:`<button class="wr" data-act="gezagcase" data-case="${r[7]}">${inner}</button>`}</li>`}).join('')}</ul></div></div>
  <div class="grp"><h2>Uitkomsten van de rekenregel in december</h2><div class="card"><div class="bars">${[['Beide ouders',58],['Eén ouder',19],['Handmatig',16],['Niet te bepalen',7]].map(b=>`<div class="bar"><span>${b[0]}</span><span><i style="width:${b[1]}%"></i></span><span>${b[1]}%</span></div>`).join('')}</div></div><p class="note">Alle aantallen en percentages op dit scherm zijn voorbeelddata.</p></div>`}
 function vBesluitForm(c,m){const opts=['Gezamenlijk gezag: toestemming van beide ouders','Eenhoofdig gezag: toestemming van één ouder','Aanhouden voor nader onderzoek, zoals een adresonderzoek','Aanvraag afwijzen'];
  return `<form class="grp" id="bfrm" novalidate><h2>Uw besluit</h2><div class="card pad">
@@ -895,13 +900,32 @@ function vBesluitForm(c,m){const opts=['Gezamenlijk gezag: toestemming van beide
  <p class="note">Grondslag: Awb artikel 4:84 (afwijken bij bijzondere omstandigheden) en artikel 3:46 (deugdelijke motivering). <button type="button" class="linkbtn" data-go="handboek">Vraag het handboek</button></p>
  </div>
  <div class="btns"><button class="btn fill" type="submit">${IC.send} Besluit vastleggen</button></div></div></form>`}
+// Invoer voor de rekenregel gezag (open-algoritme/gezag.lemma), zoals de BRP die levert.
+// Beide nagerekend met de Lemma CLI: Mees geeft de veto "niet in Nederland", Noor EenhoofdigOuderlijkGezag voor ouder1.
+const GZ_BASE={overleden:false,geboren_in_nederland:true,in_buitenland_gewoond:false,geadopteerd:false,ouder1_vermelding:'bekend',ouder2_vermelding:'bekend',indicatie_gezag:'geen','ouder1.overleden':false,'ouder1.curatele':false,'ouder2.overleden':false,'ouder2.curatele':false};
+const GZ={
+ mees:{...GZ_BASE,geboortedatum:'2020-04-15',ingezetene:false,ouders_gehuwd:true,ouders_gehuwd_sinds_geboorte:true,geboortemoeder:'ouder2','ouder1.geboortedatum':'1984-09-03','ouder2.geboortedatum':'1986-01-22'},
+ noor:{...GZ_BASE,geboortedatum:'2018-02-20',ingezetene:true,ouders_gehuwd:false,ouders_gehuwd_sinds_geboorte:false,erkend:true,datum_erkenning:'2018-03-12',geboortemoeder:'ouder1','ouder1.geboortedatum':'1990-06-14','ouder2.geboortedatum':'1988-11-30'}
+};
+// Eén URL per paginalading: een import() na het laden valt buiten Ctrl+Shift+R, dus zo komt nooit een oude kopie uit de cache.
+const GZ_URL='/gezag-rekenregel.js?v='+Date.now();
+function mountGezag(){const el=document.querySelector('gezag-rekenregel');if(!el)return;
+ import(GZ_URL).then(mod=>{if(!el.isConnected)return;const list=[['Mees Jansen (zaak)',GZ.mees,'mees'],['Noor Bakker (zaak)',GZ.noor,'noor'],...mod.PRESETS];el.presets=list;
+  if(S.gzCase){const i=list.findIndex(p=>p[2]===S.gzCase);S.gzCase=null;if(i>=0)el.loadPreset(i)}}).catch(err=>{el.textContent='De rekenregel kon niet laden: '+(err.message||err)})}
+function vGezag(){const z=WV.find(r=>r[7]===S.gzShown);
+ // Wiens gegevens in het formulier staan: naam, met kenmerk en aanvraag als subtitel.
+ const wie=z?`<div class="grp"><h2 style="margin-bottom:4px">${esc(z[2])}</h2><p class="sub" style="margin:0">${esc(z[0])} · ${esc(z[1])}</p></div>`:'';
+ return `<div><p class="sub">Werkportaal · Open algoritme</p><h1 class="lt" style="margin-top:6px">Gezag bepalen</h1><p style="margin-top:8px">Reken de open rekenregel <code>gezag</code> door met Lemma. Open een zaak uit de werkvoorraad, of vul de gegevens zelf in. Dat verandert niets in de BRP of in een zaak.</p></div>
+ ${wie}
+ <gezag-rekenregel key="werkportaal" tools><div slot="actions"><button class="btn fill" data-act="leguit"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Leg uit</button></div></gezag-rekenregel>
+ <p class="note">Dezelfde regel staat ook op de losse pagina <a href="gezag.html">Gezag bepalen</a>.</p>`}
 function vZaak(c){const m=S.cas==='mees',d=S.decided;
  const reactie=m?`<p><b>Mark Jansen</b> koos op 9 december: <mark>Nee, Mees woont in Nederland</mark>.</p><p>Opgegeven adres: Lindelaan 14, 2345 AB Vlietstad, sinds 01-09-2016. Mees heeft nooit in het buitenland gewoond.</p>`:`<p><b>Ruben Bakker</b> koos op 9 december: <mark>Ja, dit klopt</mark>. Hij liet een verzoek om toestemming naar Sanne de Vries sturen.</p>`;
  const log=m?[['d','Aanvraag ontvangen aan de balie','2 december'],['d','Rekenregel: veto “het kind woont niet in Nederland”, handmatig beoordelen','2 december'],['d','Bericht naar de inwoner in Mijn Vlietstad','9 december'],['d','Inwoner meldt: Mees woont in Nederland, adres doorgegeven','9 december']]:[['d','Aanvraag ontvangen aan de balie','2 december'],['d','Rekenregel: OG1, toestemming van één ouder','2 december'],['d','Inwoner bevestigt de gegevens','9 december'],['d','Verzoek om toestemming naar Sanne de Vries','9 december']];
  if(d)log.push(['n',(d.af?'Besluit: afgeweken van de rekenregel. ':'Besluit: rekenregel gevolgd. ')+d.uit,'Vandaag, A. de Wit'+(d.vier?' · ter controle bij een collega':'')]);
  const brp=m?[['Kind','Mees Jansen, 6 jaar'],['Verblijfplaats','RNI (niet-ingezetene) sinds 2019'],['Ouders','Mark Jansen en Marlies Jansen'],['Huwelijk ouders','Getrouwd sinds 2015']]:[['Kind','Noor Bakker, 8 jaar'],['Verblijfplaats','Vlietstad'],['Ouders','Sanne de Vries en Ruben Bakker'],['Erkenning','12 maart 2018, ouders niet getrouwd']];
  return `<div><p class="sub">Zaak ${m?'BZ-2026-04817':'BZ-2026-04802'} · Paspoort minderjarige</p><h1 class="lt" style="margin-top:6px">Paspoort voor ${c.kind} ${m?'Jansen':'Bakker'}</h1><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><span class="badge ${d?'g':m?'y':'u'}">${d?'Besluit vastgelegd':m?'Handmatig beoordelen':'Wacht op toestemming'}</span><span class="badge">Termijn ${m?'6 januari 2027':'23 december 2026'}</span></div></div>
- <div class="grp"><h2>Uitkomst van de rekenregel</h2><div class="card pad"><p class="big" style="font-size:20px">${c.uitkomst}</p><p>${m?'De rekenregel stopte bij de eerste vraag, omdat Mees in de RNI staat. Daarom beoordeelt een medewerker de aanvraag met de hand.':'De ouders zijn nooit getrouwd en de erkenning was vóór 1 januari 2023. Alleen Sanne de Vries heeft gezag, dus alleen zij geeft toestemming.'}</p><p class="note">Regel: ${m?'soort_gezag › veto':'gezag_van_rechtswege → OG1'}. Lemma gezag_minderjarige, versie 2024-04-01. Onder Bronnen staat de hele berekening.</p></div></div>
+ <div class="grp"><h2>Uitkomst van de rekenregel</h2><div class="card pad"><p class="big" style="font-size:20px">${c.uitkomst}</p><p>${m?'De rekenregel stopte bij de eerste vraag, omdat Mees in de RNI staat. Daarom beoordeelt een medewerker de aanvraag met de hand.':'De ouders zijn nooit getrouwd en de erkenning was vóór 1 januari 2023. Alleen Sanne de Vries heeft gezag, dus alleen zij geeft toestemming.'}</p><p class="note">Regel: ${m?'soort_gezag › veto':'gezag_van_rechtswege → OG1'}. Lemma gezag_minderjarige, versie 2024-04-01. Onder Bronnen staat de hele berekening.</p><div class="btns"><button class="btn tint" data-act="gezagzaak"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Gezag bepalen met de rekenregel</button></div></div></div>
  <div class="grp"><h2>Reactie van de inwoner</h2><div class="card pad lift">${reactie}</div></div>
  <div class="grp"><h2>Gegevens in de BRP</h2><div class="card">${brp.map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('')}</div></div>
  ${d?`<div class="grp"><h2>Uw besluit</h2><div class="card pad"><p role="status" style="display:flex;align-items:center;gap:12px"><span class="okmark" style="width:32px;height:32px;font-size:15px;flex:none" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span><b>Besluit vastgelegd:</b> ${esc(d.uit)}</span></p>${d.af?`<p><b>Motivering:</b> ${esc(d.mot)}</p><p class="note">De afwijking staat in het besluitlog en gaat als signaal naar de eigenaar van de rekenregel.</p>`:''}<div class="btns"><button class="btn tint" data-act="undo">Besluit wijzigen</button><button class="btn fill" data-go="dash">Terug naar de werkvoorraad</button></div></div></div>`:vBesluitForm(c,m)}
@@ -926,6 +950,23 @@ function askHandboek(v){S.qtext=v;S.q=null;S.ai={loading:true};render();showAnsw
   .then(r=>r.ok?r.json():Promise.reject(r.status))
   .then(d=>{if(S.qtext===v&&S.ai){S.ai={d};render();showAnswer()}})
   .catch(()=>{if(S.qtext===v&&S.ai){S.ai={err:true};render();showAnswer()}})}
+// "Leg uit": de zaak, de uitleg van Lemma en de invoer (JSON) gaan naar het taalmodel met prompt 1 (prompts/1-dossieroverzicht.md); het dossieroverzicht staat in een pop-up.
+let lgSeq=0;
+function legUit(btn){const dl=$('lgdlg'),b=$('lgdB'),el=document.querySelector('gezag-rekenregel');
+ let ctx;try{ctx=el&&el.context()}catch(e){ctx=null}
+ // De zaak waarvan de gegevens in het formulier staan (geen zaak: eigen invoer).
+ const z=WV.find(r=>r[7]===S.gzShown);if(ctx)ctx.zaak=z?{kenmerk:z[0],naam:z[2],aanvraag:z[1],status:z[4],termijn:z[5]}:null;
+ if(!ctx){b.innerHTML='<p>De rekenregel is nog niet klaar, of de invoer bevat een fout. Probeer het zo opnieuw.</p>';if(!dl.open)dl.showModal();return}
+ const seq=++lgSeq;b.innerHTML='<p><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Het dossieroverzicht wordt geschreven…</p>';dl.returnFocus=btn;if(!dl.open)dl.showModal();
+ fetch('/api/uitleg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ctx)})
+  .then(r=>r.ok?r.json():Promise.reject(r.status))
+  .then(d=>{if(seq!==lgSeq)return;const sec=(t,ps)=>ps&&ps.length?`<h3>${t}</h3>`+ps.map(x=>`<p>${esc(x)}</p>`).join(''):'';
+   b.innerHTML=sec('Uitkomst',[d.kop])+sec('Gegevens',d.gegevens)+sec('Motivering',d.motivering)+sec('Aandachtspunten',d.aandachtspunten)
+    +`<p class="note">Dit overzicht is gemaakt door een taalmodel (GreenPT, ${esc(d.model)}) op basis van de uitleg van Lemma en de invoer. Controleer het. Prototype: geen juridisch advies.</p>`})
+  .catch(()=>{if(seq===lgSeq)b.innerHTML='<p>Het dossieroverzicht kon nu niet gemaakt worden. Probeer het later opnieuw.</p>'})}
+(()=>{const dl=$('lgdlg');
+ dl.addEventListener('click',e=>{if(e.target===dl||e.target.closest('[data-lgclose]'))dl.close()});
+ dl.addEventListener('close',()=>{lgSeq++;const f=dl.returnFocus;if(f&&f.isConnected)f.focus()})})();
 (()=>{const dl=$('hbdlg');
  dl.addEventListener('click',e=>{if(e.target===dl||e.target.closest('[data-hbclose]'))dl.close()});
  dl.addEventListener('close',()=>{if(!S.ai)return;S.ai=null;render();const f=$('f-q');if(f)f.focus()})})();
@@ -938,7 +979,7 @@ function bindAmbt(){
  const b=$('bfrm');if(b){const upd=()=>{$('afw').hidden=b.querySelector('input[name=keuze]:checked').value!=='af'};b.addEventListener('change',upd);upd();
   b.addEventListener('submit',e=>{e.preventDefault();const af=b.querySelector('input[name=keuze]:checked').value==='af',mo=$('f-mot'),er=$('e-mot');
    if(af){const ok=mo.value.trim().length>=30;er.hidden=ok;mo.setAttribute('aria-invalid',ok?'false':'true');if(!ok){mo.focus();$('announce').textContent='Geef een motivering van minstens 30 tekens.';return}}
-   S.decided={af,uit:af?$('f-uit').value:CASES[S.cas].uitkomst,mot:af?mo.value.trim():'',vier:$('f-4o').checked};render();focusTitle()})}
+   S.decided={af,uit:af?$('f-uit').value:CASES[S.cas].uitkomst,mot:af?mo.value.trim():'',vier:$('f-4o').checked};S.afw??=new Set();af?S.afw.add(S.cas):S.afw.delete(S.cas);render();focusTitle()})}
  const h=$('hfrm');if(h)h.addEventListener('submit',e=>{e.preventDefault();const v=$('f-q').value.trim();if(!v){$('f-q').focus();return}askHandboek(v)})}
 function insp(){const c=CASES[S.cas];
  if(S.role==='eigenaar') return `<h2>Bron van de check</h2><p class="sub">tooling/openalgoritme/check.py op de registratie van 24 november 2026.</p><div class="trace">R01-R05  ok\nR06      ontbreekt (bevestigd)\nR07      ok\nR08      ontbreekt\nR09      aandacht\nR10      aandacht\nR11      ok</div>`;
@@ -959,7 +1000,7 @@ function render(){
  $('barU').innerHTML='<i class="fa-solid fa-lock" aria-hidden="true"></i> '+(S.role==='ambt'?'A. DE WIT, BURGERZAKEN':S.role==='eigenaar'?'TEAM BRP API':S.role==='start'?'PROTOTYPE':(S.cas==='noor'?'R. BAKKER':'M. JANSEN'))+' <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
  const noSrc=S.role==='start'||(S.role==='ambt'&&S.step!=='zaak');$('tbSrc').hidden=noSrc;if(noSrc)$('insp').hidden=true;
  if(S.role==='start'||S.role==='ambt'){$('tbRow').hidden=true;$('back').hidden=true;$('crumb').innerHTML=S.role==='ambt'?crumbA():'';
-  $('view').innerHTML=S.role==='start'?vStart():({dash:vDash,zaak:vZaak,handboek:vHandboek}[S.step]||vDash)(c);bindAmbt();return}
+  $('view').innerHTML=S.role==='start'?vStart():({dash:vDash,zaak:vZaak,gezag:vGezag,handboek:vHandboek}[S.step]||vDash)(c);bindAmbt();mountGezag();return}
  $('crumb').innerHTML='';$('tbRow').hidden=S.role!=='eigenaar';if(S.role==='eigenaar'){$('back').hidden=true;$('view').innerHTML=vEigenaar();$('tbTitle').textContent='Hoe zit het? voor eigenaren';
   document.querySelectorAll('#side [data-go]').forEach(b=>b.setAttribute('aria-current',(S.step==='check'?'check':'signaal')===b.dataset.go?'step':'false'));return}
  const prev=S.step==='contact'?(S.ret||'bericht'):{uitleg:'bericht',actie:'uitleg'}[S.step];$('back').hidden=true;
@@ -977,7 +1018,7 @@ function focusTitle(){const h=$('view').querySelector('h1');if(h){h.setAttribute
 function go(step){
  if(step==='uitleg'&&S.step==='bericht'&&!S.loaded){S.step='laden';render();$('scroll').scrollTop=0;focusTitle();setTimeout(()=>{S.loaded=true;S.step='uitleg';render();focusTitle()},900);return}
  S.step=step;render();$('scroll').scrollTop=0;window.scrollTo(0,0);focusTitle()}
-function reset(){Object.assign(S,{loaded:false,decided:null,q:null,qtext:null,ai:null,step:S.role==='eigenaar'?'signaal':S.role==='ambt'?'dash':S.role==='start'?'start':'bericht',steps:false,fb:null,ans:null,picked:false});render()}
+function reset(){Object.assign(S,{loaded:false,decided:null,afw:null,q:null,qtext:null,ai:null,step:S.role==='eigenaar'?'signaal':S.role==='ambt'?'dash':S.role==='start'?'start':'bericht',steps:false,fb:null,ans:null,picked:false});render()}
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
@@ -993,8 +1034,11 @@ document.addEventListener('click',e=>{
  else if(a==='contact'){if(S.step!=='contact')S.ret=S.step==='laden'?'bericht':S.step;S.sent=false;S.afspraak=false;go('contact')}
  else if(a==='afspraak'){S.afspraak=true;render()}
  else if(a==='open'){S.cas=t.dataset.cas;S.decided=null;go('zaak')}
+ else if(a==='leguit'){legUit(t)}
+ else if(a==='gezagzaak'){S.gzCase=S.gzShown=S.cas==='noor'?'noor':'mees';go('gezag')}
+ else if(a==='gezagcase'){S.gzCase=S.gzShown=t.dataset.case;go('gezag')}
  else if(a==='ask'){S.ai=null;S.q=+t.dataset.q;S.qtext=QA[S.q].q;render()}
- else if(a==='undo'){S.decided=null;render()}
+ else if(a==='undo'){S.decided=null;if(S.afw)S.afw.delete(S.cas);render()}
  else if(a==='viewas'){const ret=S.step,cas=S.cas||'mees';S.role='inwoner';S.cas=cas;reset();S.viewer=true;S.vret=ret;history.replaceState(null,'','#'+cas);render();window.scrollTo(0,0);focusTitle()}
  else if(a==='closeview'){const ret=S.vret||'dash',cas=S.cas;S.viewer=false;S.role='ambt';reset();S.cas=cas;S.step=ret;history.replaceState(null,'','#ambtenaar');render();window.scrollTo(0,0);focusTitle()}
  else if(t.id==='skip'){focusTitle()}
