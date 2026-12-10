@@ -1,9 +1,0 @@
-{
- "status": "nog niet bekend",
- "gelijk": null,
- "totaal": null,
- "spec_versie": null,
- "datum": null,
- "door": "de beheerder van de spec",
- "toelichting": "De vergelijking van de spec met de Java-code van RvIG op alle testgevallen is nog niet afgerond (stand 9-12-2026). Een echte registratie toont hier het resultaat per versie."
-}
