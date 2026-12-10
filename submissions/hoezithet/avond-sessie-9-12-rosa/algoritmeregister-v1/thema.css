@@ -1,0 +1,148 @@
+/* Theme on top of the NL Design System example theme (voorbeeld), plus the layout
+   of this mock-up. Colours come from design tokens; only the markers for "new"
+   and the outcome colours are our own. */
+
+@font-face { font-family: 'Noto Sans'; font-weight: 400; font-display: swap; src: url(vendor/fonts/noto-sans-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Noto Sans'; font-weight: 700; font-display: swap; src: url(vendor/fonts/noto-sans-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Noto Serif'; font-weight: 400; font-display: swap; src: url(vendor/fonts/noto-serif-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Noto Serif'; font-weight: 700; font-display: swap; src: url(vendor/fonts/noto-serif-latin-700-normal.woff2) format('woff2'); }
+
+/* A calmer, more public-service accent: map the violet scale of the example
+   theme onto its own blue scale. */
+.hoezithet-theme {
+  --voorbeeld-kleuren-violet-50: var(--voorbeeld-kleuren-blauw-50);
+  --voorbeeld-kleuren-violet-100: var(--voorbeeld-kleuren-blauw-100);
+  --voorbeeld-kleuren-violet-200: var(--voorbeeld-kleuren-blauw-200);
+  --voorbeeld-kleuren-violet-300: var(--voorbeeld-kleuren-blauw-300);
+  --voorbeeld-kleuren-violet-400: var(--voorbeeld-kleuren-blauw-400);
+  --voorbeeld-kleuren-violet-500: var(--voorbeeld-kleuren-blauw-500);
+  --voorbeeld-kleuren-violet-600: var(--voorbeeld-kleuren-blauw-600);
+  --voorbeeld-kleuren-violet-700: var(--voorbeeld-kleuren-blauw-700);
+
+  --new: #b3460f;
+  --new-bg: var(--basis-color-warning-bg-subtle, #fff7e6);
+  --fill: #5a4a9c;
+  --fill-bg: #f4f1fb;
+  --o-gog: #105f26;
+  --o-eog: #00568b;
+  --o-gg:  #5a4a9c;
+  --o-voo: #615117;
+  --o-ntb: #863d15;
+  --o-tgg: #a01d23;
+  --o-gzh: #3d5374;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--basis-color-default-bg-document); }
+
+.wrap { max-width: 1040px; margin-inline: auto; padding-inline: 24px; }
+
+/* Concept bar */
+.concept {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--basis-color-default-color-document); color: #fff;
+  font-size: 15px; padding-block: 10px;
+}
+.concept .wrap { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.concept strong { letter-spacing: .06em; text-transform: uppercase; background: #ffdd00; color: #0b0c0c; padding: 1px 8px; margin-right: 6px; }
+.concept label { display: flex; gap: 8px; align-items: center; cursor: pointer; white-space: nowrap; }
+
+/* Header: a plain service header, no government logo or ribbon */
+.site-header { border-bottom: 1px solid var(--basis-color-default-border-subtle); background: var(--basis-color-default-bg-subtle); }
+.site { display: flex; align-items: baseline; gap: 14px; padding-block: 18px; flex-wrap: wrap; }
+.site .name { font-family: var(--basis-heading-font-family); font-weight: 700; font-size: 22px; color: var(--basis-color-default-color-document); }
+.site .tag { color: var(--basis-color-default-color-subtle); font-size: 15px; }
+.breadcrumb { font-size: 15px; padding-block: 14px 0; color: var(--basis-color-default-color-default); }
+
+.intro { padding-block: 10px 26px; border-bottom: 1px solid var(--basis-color-default-border-subtle); }
+.intro .utrecht-heading-1 { margin-block: 6px 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { font-size: 14px; padding: 2px 10px; border-radius: 4px; background: var(--basis-color-default-bg-default); color: var(--basis-color-default-color-document); }
+.chip.warn { background: var(--basis-color-warning-bg-default, #fff1c2); }
+
+section.block { padding-block: 34px 6px; }
+section.block > .utrecht-heading-2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-block-end: 12px; }
+.utrecht-heading-3 { margin-block: 18px 6px; }
+.utrecht-paragraph { margin-block-end: 12px; }
+.muted { color: var(--basis-color-default-color-subtle); }
+.small { font-size: 15px; }
+
+/* Markers for what is new compared to the current registration */
+.pin { font-family: var(--basis-text-font-family-default); font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 4px; white-space: nowrap; background: var(--new); color: #fff; }
+.pin.fill { background: var(--fill); }
+body.show-new .boxed.new { box-shadow: inset 6px 0 0 var(--new); padding-inline-start: 22px; }
+body.show-new .boxed.filled { box-shadow: inset 6px 0 0 var(--fill); padding-inline-start: 22px; }
+.note { display: none; font-size: 15px; margin: 0 0 16px; padding: 10px 14px; border-left: 4px solid var(--new); background: var(--new-bg); }
+.note.fill { border-left-color: var(--fill); background: var(--fill-bg); }
+body.show-new .note { display: block; }
+body:not(.show-new) .pin { display: none; }
+
+.panel { background: #fff; border: 1px solid var(--basis-color-default-border-subtle); padding: 20px 22px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* Outcomes */
+.outcomes { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.outcomes li { border-left: 6px solid var(--c); background: #fff; border-top: 1px solid var(--basis-color-default-border-subtle); border-right: 1px solid var(--basis-color-default-border-subtle); border-bottom: 1px solid var(--basis-color-default-border-subtle); padding: 10px 14px; }
+.outcomes b { display: block; }
+
+/* Form: NL Design System radio buttons in fieldsets */
+#form .utrecht-form-fieldset { margin: 0 0 18px; }
+#form .utrecht-form-fieldset[hidden] { display: none; }
+#form .utrecht-form-fieldset__legend { font-weight: 700; margin-bottom: 6px; }
+#form .qnr { font-weight: 400; font-size: 14px; color: var(--basis-color-default-color-subtle); }
+#form .utrecht-form-field--radio { margin-block: 4px; }
+#form .utrecht-form-field--radio[hidden] { display: none; }
+
+/* Result */
+.result { border-left: 8px solid var(--c, var(--basis-color-default-border-default)); }
+.result .label { font-size: 14px; color: var(--basis-color-default-color-subtle); }
+.result .title { font-family: var(--basis-heading-font-family); font-size: 24px; font-weight: 700; line-height: 1.25; margin: 2px 0 10px; color: var(--basis-color-default-color-document); }
+.consent { background: var(--basis-color-default-bg-subtle); border: 1px solid var(--basis-color-default-border-subtle); padding: 10px 14px; margin: 12px 0; }
+.route { list-style: none; margin: 10px 0 0; padding: 0; counter-reset: step; }
+.route li { position: relative; padding: 4px 0 12px 34px; border-left: 2px solid var(--basis-color-default-border-subtle); margin-left: 12px; }
+.route li::before { counter-increment: step; content: counter(step); position: absolute; left: -13px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--basis-color-action-1-color-default, #00568b); color: #fff; font-size: 13px; font-weight: 700; text-align: center; line-height: 24px; }
+.route li.end { border-left-color: transparent; }
+.route li.end::before { content: "\2713"; background: var(--c, var(--basis-color-default-color-document)); }
+.route .nr { font-size: 13px; color: var(--basis-color-default-color-subtle); }
+.route .a { font-weight: 700; }
+.badge { display: inline-block; font-size: 14px; padding: 2px 10px; border-radius: 4px; }
+.badge.live { background: var(--basis-color-positive-bg-default, #e3f4e8); }
+.badge.pre { background: var(--basis-color-warning-bg-default, #fff1c2); }
+.hash { font-family: var(--basis-text-font-family-monospace, monospace); font-size: 14px; word-break: break-all; }
+.linkbox { margin-top: 14px; font-size: 15px; }
+.linkbox input { width: 100%; font: 13px var(--basis-text-font-family-monospace, monospace); padding: 6px 8px; border: 1px solid var(--basis-color-default-border-default); }
+.versionnote { margin: 14px 0; padding: 10px 14px; background: var(--basis-color-info-bg-subtle); border-left: 4px solid var(--basis-color-info-border-default); }
+
+/* Case mode */
+#casus { display: none; }
+body.casus #casus { display: block; }
+.casusbox { background: #fff; border: 2px solid var(--basis-color-default-border-default); border-left: 10px solid var(--c, var(--basis-color-info-border-default)); padding: 20px 24px; }
+.from { font-size: 15px; color: var(--basis-color-default-color-subtle); margin-bottom: 8px; }
+
+/* Letters */
+.letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.letter { background: #fff; border: 1px solid var(--basis-color-default-border-subtle); padding: 18px; font-size: 15px; box-shadow: 0 2px 0 var(--basis-color-default-border-subtle); }
+.letter .lh { font-size: 13px; color: var(--basis-color-default-color-subtle); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.letter p { margin: 0 0 8px; }
+
+/* Current registration */
+.utrecht-data-list--rows .utrecht-data-list__item {
+  display: grid; grid-template-columns: 230px 1fr; gap: 4px 20px; margin: 0;
+  padding: 12px 10px; border-top: 1px solid var(--basis-color-default-border-subtle);
+}
+.utrecht-data-list__item-key { font-weight: 700; }
+.utrecht-data-list__item-value { margin: 0; }
+@media (max-width: 760px) { .utrecht-data-list--rows .utrecht-data-list__item { grid-template-columns: 1fr; } }
+.utrecht-data-list__item.newrow { background: var(--new-bg); }
+body:not(.show-new) .utrecht-data-list__item.newrow { background: none; }
+
+/* Control */
+details.control { background: #fff; border: 1px solid var(--basis-color-default-border-default); padding: 0 22px; }
+details.control summary { cursor: pointer; padding: 16px 0; font-weight: 700; font-size: 19px; color: var(--basis-color-action-1-color-default, #00568b); }
+details.control[open] summary { border-bottom: 1px solid var(--basis-color-default-border-subtle); margin-bottom: 16px; }
+details.control .utrecht-table { margin-bottom: 16px; }
+details.control .utrecht-table td:first-child { width: 220px; }
+
+.utrecht-page-footer { margin-top: 56px; }
+.utrecht-page-footer .wrap { padding-block: 28px 44px; }
