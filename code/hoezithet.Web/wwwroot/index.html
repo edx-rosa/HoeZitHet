@@ -656,6 +656,15 @@ button.wr{cursor:pointer}button.wr:hover{background:#F3F7FA}
 <div class="mybar"><div class="in"><b id="barT">Mijn Vlietstad</b><span class="usr" id="barU"><i class="fa-solid fa-lock" aria-hidden="true"></i> M. JANSEN <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 0"/></filter></svg>
 <button class="skiplink" id="skip">Naar de inhoud</button>
+<a class="protohome" id="protoHome" href="#start" hidden><span class="pt">Prototype</span><i class="fa-solid fa-house" aria-hidden="true"></i>Startscherm</a>
+<style>
+.protohome{position:fixed;top:14px;left:14px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:#2B2B2E;color:#fff;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);opacity:.82;transition:opacity .15s,transform .15s}
+.protohome:hover,.protohome:focus-visible{opacity:1;transform:translateY(-1px)}
+.protohome .pt{background:#FF6B4A;color:#fff;border-radius:999px;padding:5px 9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.protohome i{font-size:13px}
+.protohome[hidden]{display:none}
+@media print{.protohome{display:none}}
+</style>
 <p class="sr" id="announce" aria-live="polite"></p>
 <div class="phero" id="phero"><img src="img/hero.jpg?v=4" alt=""></div>
 <div class="phero" id="phero2" hidden><img src="img/portal.jpg?v=2" alt=""></div>
@@ -714,7 +723,6 @@ function side(){
  <li><button data-act="srcside"><i class="fa-solid fa-book-open" aria-hidden="true"></i>${S.src?'Verberg bronnen en berekening':'Bekijk bronnen en berekening'}</button></li>
  <li><button data-act="other" aria-expanded="${!!S.other}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Andere berichten <i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i></button>${S.other?`<ul class="sub2"><li>Afvalpas</li><li>Parkeervergunning</li></ul>`:''}</li>
  <li><button data-act="contact" ${S.step==='contact'?'aria-current="page"':''}><i class="fa-solid fa-comments" aria-hidden="true"></i>Contact met Burgerzaken</button></li>
- <li><a class="lkb" href="#start"><i class="fa-solid fa-house" aria-hidden="true"></i>Naar het startscherm</a></li>
  </ul><p class="ref">Kenmerk BZ-2026-04817</p></div>`;
  if(S.role==='eigenaar') return `<div class="panel"><h2 class="ptitle">Gezag in de BRP API</h2><ul class="stp"><li><button data-go="signaal" ${S.step!=='check'?'aria-current="step"':''}><span>Signalen</span></button></li><li><button data-go="check" ${S.step==='check'?'aria-current="step"':''}><span>Registratiecheck</span></button></li></ul></div>`;
  const cur=S.step==='contact'?(S.ret||'bericht'):S.step;const idx=Math.max(0,STEPS.findIndex(s=>s[0]===cur));
@@ -862,14 +870,14 @@ function vEigenaar(){const tab=S.step==='check'?'check':'signaal';
 
 function sideA(){const items=[['dash','Dashboard','fa-gauge'],['gezag','Gezag bepalen','fa-scale-balanced'],['handboek','Handboek en regels','fa-book']];
  return `<div class="panel"><h2 class="ptitle">Werkportaal</h2><ul class="stp">${items.map(s=>`<li><button data-go="${s[0]}" ${S.step===s[0]?'aria-current="step"':''}><span class="sti"><i class="fa-solid ${s[2]}" aria-hidden="true"></i>${s[1]}</span></button></li>`).join('')}</ul></div>
- <div class="panel links"><ul><li><button data-go="handboek"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Vraag het handboek</button></li><li><button data-act="viewas"><i class="fa-solid fa-eye" aria-hidden="true"></i>Bekijk wat de inwoner ziet</button></li><li><a class="lkb" href="#start"><i class="fa-solid fa-house" aria-hidden="true"></i>Naar het startscherm</a></li></ul><p class="ref">Ingelogd als A. de Wit, Burgerzaken</p></div>`}
+ <div class="panel links"><ul><li><button data-go="handboek"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Vraag het handboek</button></li><li><button data-act="viewas"><i class="fa-solid fa-eye" aria-hidden="true"></i>Bekijk wat de inwoner ziet</button></li></ul><p class="ref">Ingelogd als A. de Wit, Burgerzaken</p></div>`}
 function crumbA(){const zaak='Zaak '+(S.cas==='noor'?'BZ-2026-04802':'BZ-2026-04817'),n={dash:'Dashboard',zaak,gezag:'Gezag bepalen',handboek:'Handboek en regels'}[S.step]||'Dashboard';
  const sep=`<li aria-hidden="true" class="sepx"><i class="fa-solid fa-chevron-right"></i></li>`;
  return `<nav aria-label="Kruimelpad"><ol class="bc">${S.step==='dash'?`<li aria-current="page"><span class="tile">Werkportaal</span></li>`:`<li><button data-go="dash">Werkportaal</button></li>${sep}<li aria-current="page"><span class="tile">${n}</span></li>`}</ol></nav>`}
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 function vStart(){return `<div><p class="sub">Prototype · Gemeente Vlietstad (fictief)</p><h1 class="lt" style="margin-top:6px">Hoe zit het? Kies welke kant u wilt zien</h1><p class="sub" style="margin-top:8px">Dezelfde zaak, twee kanten: de inwoner die een bericht krijgt, en de medewerker van Burgerzaken die het besluit neemt.</p></div>
  <div class="roles">
- <a class="role" href="#mees"><span class="ri"><i class="fa-solid fa-user" aria-hidden="true"></i></span><span class="badge u" style="align-self:flex-start">Mijn Vlietstad</span><h2>Inwoner</h2><p>Mark Jansen krijgt bericht dat de paspoortaanvraag voor zijn zoon Mees stilstaat. Hij ziet hoe het zit en wat hij kan doen.</p><ul class="rl"><li>Bericht en status van de aanvraag</li><li>Uitleg van de rekenregel, met bronnen</li><li>Gegevens laten verbeteren</li></ul><span class="btn fill">Open de inwonerversie <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+ <a class="role" href="#mees"><span class="ri"><i class="fa-solid fa-user" aria-hidden="true"></i></span><span class="badge u" style="align-self:flex-start">Mijn Vlietstad</span><h2>Aanvrager</h2><p>Mark Jansen krijgt bericht dat de paspoortaanvraag voor zijn zoon Mees stilstaat. Hij ziet hoe het zit en wat hij kan doen.</p><ul class="rl"><li>Bericht en status van de aanvraag</li><li>Uitleg van de rekenregel, met bronnen</li><li>Gegevens laten verbeteren</li></ul><span class="btn fill">Open de inwonerversie <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
  <a class="role" href="#ambtenaar"><span class="ri"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span><span class="badge" style="align-self:flex-start">Werkportaal</span><h2>Medewerker Burgerzaken</h2><p>Anouk de Wit beoordeelt de zaak. Zij volgt de rekenregel of wijkt ervan af, met een motivering.</p><ul class="rl"><li>Dashboard met werkvoorraad</li><li>Zaak beoordelen en besluiten</li><li>Vragen stellen aan het handboek</li></ul><span class="btn fill">Open het werkportaal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
  </div>
  <div class="grp"><h2>Meer</h2><div class="card"><a class="wr2" href="#noor">Tweede casus: Noor, toestemming van één ouder <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a><a class="wr2" href="#eigenaar">Eigenaar van de rekenregel: signalen en registratiecheck <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></div></div>`}
@@ -995,7 +1003,7 @@ function render(){
  $('heroSlot').innerHTML='';
  const solo=S.role==='start';$('side').hidden=solo;document.querySelector('.pin').classList.toggle('solo',solo);
  $('vbar').hidden=$('vframe').hidden=!S.viewer;if(S.viewer)$('vbar').innerHTML=`<span class="vi" aria-hidden="true"><i class="fa-solid fa-eye"></i></span><span class="vt"><b>U kijkt mee als inwoner.</b> U ziet Mijn Vlietstad zoals ${c.ouder} het ziet. U kunt hier niets namens de inwoner wijzigen.</span><button class="vx" data-act="closeview" aria-label="Meekijken sluiten en terug naar het werkportaal"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Sluiten</button>`;
- $('phero').hidden=S.role!=='inwoner';$('phero2').hidden=S.role!=='ambt';document.querySelector('.mybar').hidden=S.role==='start';document.querySelector('.gh').hidden=S.role==='start';
+ $('phero').hidden=S.role!=='inwoner';$('phero2').hidden=S.role!=='ambt';document.querySelector('.mybar').hidden=S.role==='start';document.querySelector('.gh').hidden=S.role==='start';$('protoHome').hidden=S.role==='start';
  $('barT').textContent=S.role==='ambt'?'Werkportaal Burgerzaken':S.role==='eigenaar'?'Beheer rekenregels':'Mijn Vlietstad';
  $('barU').innerHTML='<i class="fa-solid fa-lock" aria-hidden="true"></i> '+(S.role==='ambt'?'A. DE WIT, BURGERZAKEN':S.role==='eigenaar'?'TEAM BRP API':S.role==='start'?'PROTOTYPE':(S.cas==='noor'?'R. BAKKER':'M. JANSEN'))+' <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
  const noSrc=S.role==='start'||(S.role==='ambt'&&S.step!=='zaak');$('tbSrc').hidden=noSrc;if(noSrc)$('insp').hidden=true;
