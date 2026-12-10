@@ -24,12 +24,11 @@
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a class="utrecht-link" href="$2">$1</a>');
   const fmtDate = iso => iso ? new Date(iso).toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
   const short = h => esc(String(h || '').slice(0, 12)) + '…';
-  // Where a sentence comes from, shown when "laat zien wat nieuw is" is on.
+  // Where a sentence comes from (translation file item).
   const bron = item => !item || !item.bron ? '' :
     '<span class="bron">Bron: ' + item.bron.map(esc).join(' · ') + ' · ' +
     (item.goedgekeurd ? 'goedgekeurd door ' + esc(item.goedgekeurd.door) + ' op ' + esc(item.goedgekeurd.op) : '<b>concept, niet goedgekeurd</b>') + '</span>';
 
-  $('toggleNew').addEventListener('change', e => document.body.classList.toggle('show-new', e.target.checked));
 
   // ---- Ask the spec; fall back to the precomputed outcomes of the same version ----
   async function evaluate(eng, answers, hash) {
